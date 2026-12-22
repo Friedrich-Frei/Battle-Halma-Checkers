@@ -1,0 +1,139 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <!-- English (GB) -->
+  <symbol id="flag-gb" viewBox="0 0 60 40">
+    <path fill="#012169" d="M0 0h60v40H0z"/>
+    <path fill="#fff" d="M0 0v4.5L53.2 40H60v-4.5L6.8 0H0zm60 0v4.5L6.8 40H0v-4.5L53.2 0H60z"/>
+    <path fill="#C8102E" d="M0 0v2.2L56.6 40H60v-2.2L3.4 0H0zm60 0v2.2L3.4 40H0v-2.2L56.6 0H60z"/>
+    <path fill="#fff" d="M24 0h12v40H24V0zM0 14h60v12H0V14z"/>
+    <path fill="#C8102E" d="M26.5 0h7v40h-7V0zM0 16.5h60v7H0v-7z"/>
+  </symbol>
+
+  <!-- Українська (Ukraine) -->
+  <symbol id="flag-ua" viewBox="0 0 60 40">
+    <path fill="#0057B7" d="M0 0h60v20H0z"/>
+    <path fill="#FFD700" d="M0 20h60v20H0z"/>
+  </symbol>
+
+  <!-- Русский (Russia) -->
+  <symbol id="flag-ru" viewBox="0 0 60 40">
+    <path fill="#fff" d="M0 0h60v13.33H0z"/>
+    <path fill="#0039A6" d="M0 13.33h60v13.33H0z"/>
+    <path fill="#D52B1E" d="M0 26.66h60V40H0z"/>
+  </symbol>
+
+  <!-- Deutsch (Germany) -->
+  <symbol id="flag-de" viewBox="0 0 60 40">
+    <path fill="#000" d="M0 0h60v13.33H0z"/>
+    <path fill="#DD0000" d="M0 13.33h60v13.33H0z"/>
+    <path fill="#FFCE00" d="M0 26.66h60V40H0z"/>
+  </symbol>
+
+  <!-- Français (France) -->
+  <symbol id="flag-fr" viewBox="0 0 60 40">
+    <path fill="#002395" d="M0 0h20v40H0z"/>
+    <path fill="#fff" d="M20 0h20v40H20z"/>
+    <path fill="#ED2939" d="M40 0h20v40H40z"/>
+  </symbol>
+
+  <!-- Español (Spain) -->
+  <symbol id="flag-es" viewBox="0 0 60 40">
+    <path fill="#AA151B" d="M0 0h60v10H0z"/>
+    <path fill="#F1BF00" d="M0 10h60v20H0z"/>
+    <path fill="#AA151B" d="M0 30h60v10H0z"/>
+  </symbol>
+
+  <!-- Polski (Poland) -->
+  <symbol id="flag-pl" viewBox="0 0 60 40">
+    <path fill="#fff" d="M0 0h60v20H0z"/>
+    <path fill="#DC143C" d="M0 20h60v20H0z"/>
+  </symbol>
+
+  <!-- Italiano (Italy) -->
+  <symbol id="flag-it" viewBox="0 0 60 40">
+    <path fill="#009246" d="M0 0h20v40H0z"/>
+    <path fill="#fff" d="M20 0h20v40H20z"/>
+    <path fill="#CE2B37" d="M40 0h20v40H40z"/>
+  </symbol>
+
+  <!-- Português (Portugal) -->
+  <symbol id="flag-pt" viewBox="0 0 60 40">
+    <path fill="#006600" d="M0 0h24v40H0z"/>
+    <path fill="#FF0000" d="M24 0h36v40H24z"/>
+    <path fill="#FFCC00" d="M31 20a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/>
+  </symbol>
+
+  <!-- Türkçe (Turkey) -->
+  <symbol id="flag-tr" viewBox="0 0 60 40">
+    <path fill="#E30A17" d="M0 0h60v40H0z"/>
+    <path fill="#fff" d="M24 10a10 10 0 1 0 7.7 16.4A8 8 0 1 1 31.7 13.6 10 10 0 0 0 24 10zm10 10l5.5 1.8-3.5-4.8v6l3.5-4.8L34 20z"/>
+  </symbol>
+
+  <!-- Čeština (Czechia) -->
+  <symbol id="flag-cs" viewBox="0 0 60 40">
+    <path fill="#fff" d="M0 0h60v20H0z"/>
+    <path fill="#D7141A" d="M0 20h60v20H0z"/>
+    <path fill="#11457E" d="M0 0l30 20L0 40V0z"/>
+  </symbol>
+
+  <!-- Nederlands (Netherlands) -->
+  <symbol id="flag-nl" viewBox="0 0 60 40">
+    <path fill="#AE1C28" d="M0 0h60v13.33H0z"/>
+    <path fill="#fff" d="M0 13.33h60v13.33H0z"/>
+    <path fill="#21468B" d="M0 26.66h60V40H0z"/>
+  </symbol>
+
+  <!-- Svenska (Sweden) -->
+  <symbol id="flag-sv" viewBox="0 0 60 40">
+    <path fill="#006AA7" d="M0 0h60v40H0z"/>
+    <path fill="#FECC02" d="M18 0h8v40h-8V0zM0 16h60v8H0v-8z"/>
+  </symbol>
+
+  <!-- Română (Romania) -->
+  <symbol id="flag-ro" viewBox="0 0 60 40">
+    <path fill="#002B7F" d="M0 0h20v40H0z"/>
+    <path fill="#FCD116" d="M20 0h20v40H20z"/>
+    <path fill="#CE1126" d="M40 0h20v40H40z"/>
+  </symbol>
+
+  <!-- Magyar (Hungary) -->
+  <symbol id="flag-hu" viewBox="0 0 60 40">
+    <path fill="#CE2939" d="M0 0h60v13.33H0z"/>
+    <path fill="#fff" d="M0 13.33h60v13.33H0z"/>
+    <path fill="#477050" d="M0 26.66h60V40H0z"/>
+  </symbol>
+
+  <!-- Ελληνικά (Greece) -->
+  <symbol id="flag-el" viewBox="0 0 60 40">
+    <path fill="#0D5EAF" d="M0 0h60v40H0z"/>
+    <path fill="#fff" d="M0 4.4h60v4.4H0V4.4zm0 8.9h60v4.4H0v-4.4zm0 8.9h60v4.4H0v-4.4zm0 8.9h60v4.4H0v-4.4z"/>
+    <path fill="#0D5EAF" d="M0 0h22v22.2H0z"/>
+    <path fill="#fff" d="M8.8 0h4.4v22.2H8.8V0zM0 8.9h22v4.4H0V8.9z"/>
+  </symbol>
+
+  <!-- Suomi (Finland) -->
+  <symbol id="flag-fi" viewBox="0 0 60 40">
+    <path fill="#fff" d="M0 0h60v40H0z"/>
+    <path fill="#003580" d="M17 0h10v40H17V0zM0 15h60v10H0V15z"/>
+  </symbol>
+
+  <!-- Dansk (Denmark) -->
+  <symbol id="flag-da" viewBox="0 0 60 40">
+    <path fill="#C8102E" d="M0 0h60v40H0z"/>
+    <path fill="#fff" d="M18 0h6v40h-6V0zM0 17h60v6H0v-6z"/>
+  </symbol>
+
+  <!-- Norsk (Norway) -->
+  <symbol id="flag-no" viewBox="0 0 60 40">
+    <path fill="#BA0C2F" d="M0 0h60v40H0z"/>
+    <path fill="#fff" d="M17 0h10v40H17V0zM0 15h60v10H0V15z"/>
+    <path fill="#00205B" d="M19 0h6v40h-6V0zM0 17h60v6H0v-6z"/>
+  </symbol>
+
+  <!-- Български (Bulgaria) -->
+  <symbol id="flag-bg" viewBox="0 0 60 40">
+    <path fill="#fff" d="M0 0h60v13.33H0z"/>
+    <path fill="#00966E" d="M0 13.33h60v13.33H0z"/>
+    <path fill="#D62612" d="M0 26.66h60V40H0z"/>
+  </symbol>
+</svg>
+

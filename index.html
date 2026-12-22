@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle Halma Checkers</title>
+  <meta name="description" content="Battle Halma Checkers — turn-based halma and checkers on a 61-hole hexagonal board with bot, network, and local modes.">
+  <meta name="author" content="Friedrich Frei">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Battle Halma Checkers">
+  <meta property="og:description" content="Turn-based halma and checkers on a 61-hole hexagonal board with bot, network, and local modes.">
+  <meta property="og:image" content="img/banner_16x9.jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="img/banner_4x3.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:image" content="img/banner_16x9.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="svg/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <div id="live" class="sr" aria-live="polite"></div>
+
+  <h1>Battle Halma Checkers</h1>
+
+  <div id="game">
+    <div id="board-wrap">
+      <div id="icons">
+        <button class="ib" id="pause"><svg class="ico"><use href="svg/icons.svg#sym-pause" /></svg></button>
+        <button class="ib" id="snd"><svg class="ico"><use href="svg/icons.svg#sym-sound-on" /></svg></button>
+        <button class="ib" id="invite" data-i18n-aria="net.btn"><svg class="ico"><use href="svg/icons.svg#sym-players" /></svg></button>
+        <button class="ib" id="reset" data-i18n-aria="newGame"><svg class="ico"><use href="svg/icons.svg#sym-reset-level" /></svg></button>
+        <button class="ib" id="fs"><svg class="ico"><use href="svg/icons.svg#sym-fullscreen" /></svg></button>
+        <button class="ib" id="rules" data-i18n-aria="rules"><svg class="ico"><use href="svg/icons.svg#sym-rules" /></svg></button>
+        <button class="ib" id="about" data-i18n-aria="about"><svg class="ico"><use href="svg/icons.svg#sym-about" /></svg></button>
+        <button class="ib" id="settings" data-i18n-aria="settings"><svg class="ico"><use href="svg/icons.svg#sym-settings" /></svg></button>
+        <div id="lang-wrap">
+          <button id="lang-btn" data-i18n-aria="language"><svg class="flag" viewBox="0 0 60 40"><use id="lang-flag" href="svg/flags.svg#flag-gb" /></svg><span id="lang-code">EN</span></button>
+          <div id="langs" hidden>
+            <button data-set-lang="en" title="English" aria-label="English"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-gb" /></svg><span>EN</span></button>
+            <button data-set-lang="ua" title="Українська" aria-label="Українська"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-ua" /></svg><span>UA</span></button>
+            <button data-set-lang="ru" title="Русский" aria-label="Русский"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-ru" /></svg><span>RU</span></button>
+            <button data-set-lang="de" title="Deutsch" aria-label="Deutsch"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-de" /></svg><span>DE</span></button>
+            <button data-set-lang="fr" title="Français" aria-label="Français"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-fr" /></svg><span>FR</span></button>
+            <button data-set-lang="es" title="Español" aria-label="Español"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-es" /></svg><span>ES</span></button>
+            <button data-set-lang="pl" title="Polski" aria-label="Polski"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-pl" /></svg><span>PL</span></button>
+            <button data-set-lang="it" title="Italiano" aria-label="Italiano"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-it" /></svg><span>IT</span></button>
+            <button data-set-lang="pt" title="Português" aria-label="Português"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-pt" /></svg><span>PT</span></button>
+            <button data-set-lang="tr" title="Türkçe" aria-label="Türkçe"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-tr" /></svg><span>TR</span></button>
+            <button data-set-lang="cs" title="Čeština" aria-label="Čeština"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-cs" /></svg><span>CS</span></button>
+            <button data-set-lang="nl" title="Nederlands" aria-label="Nederlands"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-nl" /></svg><span>NL</span></button>
+            <button data-set-lang="sv" title="Svenska" aria-label="Svenska"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-sv" /></svg><span>SV</span></button>
+            <button data-set-lang="ro" title="Română" aria-label="Română"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-ro" /></svg><span>RO</span></button>
+            <button data-set-lang="hu" title="Magyar" aria-label="Magyar"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-hu" /></svg><span>HU</span></button>
+            <button data-set-lang="el" title="Ελληνικά" aria-label="Ελληνικά"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-el" /></svg><span>EL</span></button>
+            <button data-set-lang="fi" title="Suomi" aria-label="Suomi"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-fi" /></svg><span>FI</span></button>
+            <button data-set-lang="da" title="Dansk" aria-label="Dansk"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-da" /></svg><span>DA</span></button>
+            <button data-set-lang="no" title="Norsk" aria-label="Norsk"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-no" /></svg><span>NO</span></button>
+            <button data-set-lang="bg" title="Български" aria-label="Български"><svg class="flag" viewBox="0 0 60 40"><use href="svg/flags.svg#flag-bg" /></svg><span>BG</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="board-app" role="application" tabindex="0" data-i18n-aria="aria.board">
+      <p class="sr" data-i18n="aria.board"></p>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="10.5 9.5 181 157" aria-hidden="true">
+        <defs>
+          <filter id="gem-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0.6" stdDeviation="0.5" flood-color="#000" flood-opacity="0.4" />
+          </filter>
+          <radialGradient id="gold-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#fff5b8" /><stop offset="55%" stop-color="#ffd000" /><stop offset="100%" stop-color="#9c6400" /></radialGradient>
+
+          <linearGradient id="g-red-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff4d79" /><stop offset="100%" stop-color="#9e0b30" /></linearGradient>
+          <linearGradient id="g-red-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff1e56" /><stop offset="100%" stop-color="#6b0620" /></linearGradient>
+          <linearGradient id="g-red-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b50e38" /><stop offset="100%" stop-color="#33020e" /></linearGradient>
+          <radialGradient id="g-red-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ff3366" /><stop offset="60%" stop-color="#8c092a" /><stop offset="100%" stop-color="#29020b" /></radialGradient>
+          <linearGradient id="g-red-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5c051b" /><stop offset="100%" stop-color="#1a0107" /></linearGradient>
+          <linearGradient id="g-red-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#750723" /><stop offset="100%" stop-color="#24010a" /></linearGradient>
+          <linearGradient id="g-red-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#400312" /><stop offset="100%" stop-color="#0d0003" /></linearGradient>
+
+          <linearGradient id="g-blue-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4da6ff" /><stop offset="100%" stop-color="#0b47a8" /></linearGradient>
+          <linearGradient id="g-blue-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1f8cff" /><stop offset="100%" stop-color="#062d6e" /></linearGradient>
+          <linearGradient id="g-blue-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e59c7" /><stop offset="100%" stop-color="#031533" /></linearGradient>
+          <radialGradient id="g-blue-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#3399ff" /><stop offset="60%" stop-color="#083b91" /><stop offset="100%" stop-color="#021029" /></radialGradient>
+          <linearGradient id="g-blue-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#052459" /><stop offset="100%" stop-color="#010b1c" /></linearGradient>
+          <linearGradient id="g-blue-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#073178" /><stop offset="100%" stop-color="#020e24" /></linearGradient>
+          <linearGradient id="g-blue-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03173b" /><stop offset="100%" stop-color="#010612" /></linearGradient>
+
+          <!-- геометрия камня (общая для всех цветов), центр 15,13 -->
+          <polygon id="f-top" points="8,1 22,1 20,5 10,5" />
+          <polygon id="f-tl" points="1,13 8,1 10,5 5.3,13" />
+          <polygon id="f-tr" points="22,1 29,13 24.7,13 20,5" />
+          <polygon id="f-table" points="10,5 20,5 24.7,13 20,21 10,21 5.3,13" />
+          <polygon id="f-bot" points="22,25 8,25 10,21 20,21" />
+          <polygon id="f-bl" points="8,25 1,13 5.3,13 10,21" />
+          <polygon id="f-br" points="29,13 22,25 20,21 24.7,13" />
+          <polygon id="stone-hexagon" points="8,1 22,1 29,13 22,25 8,25 1,13" />
+
+          <!-- красный: gm — грани, pc — шашка, pk — дамка (золотая плоскость) -->
+          <g id="gm-red">
+            <use href="#f-top" fill="url(#g-red-top)" /><use href="#f-tl" fill="url(#g-red-tl)" /><use href="#f-tr" fill="url(#g-red-tr)" />
+            <use href="#f-table" fill="url(#g-red-table)" />
+            <use href="#f-bot" fill="url(#g-red-bot)" /><use href="#f-bl" fill="url(#g-red-bl)" /><use href="#f-br" fill="url(#g-red-br)" />
+          </g>
+          <g id="pc-red" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round">
+            <use href="#gm-red" /><use href="#f-hi" />
+          </g>
+          <g id="pk-red" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round">
+            <use href="#gm-red" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" />
+          </g>
+
+          <!-- синий -->
+          <g id="gm-blue">
+            <use href="#f-top" fill="url(#g-blue-top)" /><use href="#f-tl" fill="url(#g-blue-tl)" /><use href="#f-tr" fill="url(#g-blue-tr)" />
+            <use href="#f-table" fill="url(#g-blue-table)" />
+            <use href="#f-bot" fill="url(#g-blue-bot)" /><use href="#f-bl" fill="url(#g-blue-bl)" /><use href="#f-br" fill="url(#g-blue-br)" />
+          </g>
+          <g id="pc-blue" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round">
+            <use href="#gm-blue" /><use href="#f-hi" />
+          </g>
+          <g id="pk-blue" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round">
+            <use href="#gm-blue" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" />
+          </g>
+
+          <!-- зелёный -->
+          <linearGradient id="g-green-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2effa8" /><stop offset="100%" stop-color="#077a4d" /></linearGradient>
+          <linearGradient id="g-green-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e68a" /><stop offset="100%" stop-color="#045233" /></linearGradient>
+          <linearGradient id="g-green-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#089c61" /><stop offset="100%" stop-color="#022618" /></linearGradient>
+          <radialGradient id="g-green-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#1aff9e" /><stop offset="60%" stop-color="#066e44" /><stop offset="100%" stop-color="#011f13" /></radialGradient>
+          <linearGradient id="g-green-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#034229" /><stop offset="100%" stop-color="#01140c" /></linearGradient>
+          <linearGradient id="g-green-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#055937" /><stop offset="100%" stop-color="#011a0f" /></linearGradient>
+          <linearGradient id="g-green-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#022b1b" /><stop offset="100%" stop-color="#000a06" /></linearGradient>
+          <g id="gm-green">
+            <use href="#f-top" fill="url(#g-green-top)" /><use href="#f-tl" fill="url(#g-green-tl)" /><use href="#f-tr" fill="url(#g-green-tr)" />
+            <use href="#f-table" fill="url(#g-green-table)" />
+            <use href="#f-bot" fill="url(#g-green-bot)" /><use href="#f-bl" fill="url(#g-green-bl)" /><use href="#f-br" fill="url(#g-green-br)" />
+          </g>
+          <g id="pc-green" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-green" /><use href="#f-hi" /></g>
+          <g id="pk-green" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-green" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- фиолетовый -->
+          <linearGradient id="g-purple-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d966ff" /><stop offset="100%" stop-color="#6a0dad" /></linearGradient>
+          <linearGradient id="g-purple-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c433ff" /><stop offset="100%" stop-color="#470775" /></linearGradient>
+          <linearGradient id="g-purple-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8412d6" /><stop offset="100%" stop-color="#220338" /></linearGradient>
+          <radialGradient id="g-purple-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#cf4dff" /><stop offset="60%" stop-color="#5c0b99" /><stop offset="100%" stop-color="#1b022e" /></radialGradient>
+          <linearGradient id="g-purple-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c0663" /><stop offset="100%" stop-color="#12011f" /></linearGradient>
+          <linearGradient id="g-purple-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f0882" /><stop offset="100%" stop-color="#180229" /></linearGradient>
+          <linearGradient id="g-purple-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#290445" /><stop offset="100%" stop-color="#090010" /></linearGradient>
+          <g id="gm-purple">
+            <use href="#f-top" fill="url(#g-purple-top)" /><use href="#f-tl" fill="url(#g-purple-tl)" /><use href="#f-tr" fill="url(#g-purple-tr)" />
+            <use href="#f-table" fill="url(#g-purple-table)" />
+            <use href="#f-bot" fill="url(#g-purple-bot)" /><use href="#f-bl" fill="url(#g-purple-bl)" /><use href="#f-br" fill="url(#g-purple-br)" />
+          </g>
+          <g id="pc-purple" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-purple" /><use href="#f-hi" /></g>
+          <g id="pk-purple" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-purple" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- жёлтый -->
+          <linearGradient id="g-yellow-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe047" /><stop offset="100%" stop-color="#b87700" /></linearGradient>
+          <linearGradient id="g-yellow-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd000" /><stop offset="100%" stop-color="#7a4e00" /></linearGradient>
+          <linearGradient id="g-yellow-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d68b00" /><stop offset="100%" stop-color="#3b2500" /></linearGradient>
+          <radialGradient id="g-yellow-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffd61a" /><stop offset="60%" stop-color="#9c6400" /><stop offset="100%" stop-color="#2e1d00" /></radialGradient>
+          <linearGradient id="g-yellow-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#664100" /><stop offset="100%" stop-color="#1f1400" /></linearGradient>
+          <linearGradient id="g-yellow-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#855500" /><stop offset="100%" stop-color="#291a00" /></linearGradient>
+          <linearGradient id="g-yellow-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#472d00" /><stop offset="100%" stop-color="#120b00" /></linearGradient>
+          <g id="gm-yellow">
+            <use href="#f-top" fill="url(#g-yellow-top)" /><use href="#f-tl" fill="url(#g-yellow-tl)" /><use href="#f-tr" fill="url(#g-yellow-tr)" />
+            <use href="#f-table" fill="url(#g-yellow-table)" />
+            <use href="#f-bot" fill="url(#g-yellow-bot)" /><use href="#f-bl" fill="url(#g-yellow-bl)" /><use href="#f-br" fill="url(#g-yellow-br)" />
+          </g>
+          <g id="pc-yellow" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-yellow" /><use href="#f-hi" /></g>
+          <g id="pk-yellow" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-yellow" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- чёрный -->
+          <linearGradient id="g-black-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5e7eb" /><stop offset="100%" stop-color="#374151" /></linearGradient>
+          <linearGradient id="g-black-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1d5db" /><stop offset="100%" stop-color="#1f2937" /></linearGradient>
+          <linearGradient id="g-black-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b7280" /><stop offset="100%" stop-color="#090d16" /></linearGradient>
+          <radialGradient id="g-black-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#9ca3af" /><stop offset="60%" stop-color="#1f2937" /><stop offset="100%" stop-color="#030712" /></radialGradient>
+          <linearGradient id="g-black-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#111827" /><stop offset="100%" stop-color="#000000" /></linearGradient>
+          <linearGradient id="g-black-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f2937" /><stop offset="100%" stop-color="#030712" /></linearGradient>
+          <linearGradient id="g-black-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16" /><stop offset="100%" stop-color="#000000" /></linearGradient>
+          <g id="gm-black">
+            <use href="#f-top" fill="url(#g-black-top)" /><use href="#f-tl" fill="url(#g-black-tl)" /><use href="#f-tr" fill="url(#g-black-tr)" />
+            <use href="#f-table" fill="url(#g-black-table)" />
+            <use href="#f-bot" fill="url(#g-black-bot)" /><use href="#f-bl" fill="url(#g-black-bl)" /><use href="#f-br" fill="url(#g-black-br)" />
+          </g>
+          <g id="pc-black" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-black" /><use href="#f-hi" /></g>
+          <g id="pk-black" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-black" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- розовый -->
+          <linearGradient id="g-pink-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#ffc0cb" /></linearGradient>
+          <linearGradient id="g-pink-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0f3" /><stop offset="100%" stop-color="#ffa6b8" /></linearGradient>
+          <linearGradient id="g-pink-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe0e7" /><stop offset="100%" stop-color="#f28da2" /></linearGradient>
+          <radialGradient id="g-pink-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffd6df" /><stop offset="55%" stop-color="#ff9fb5" /><stop offset="100%" stop-color="#e07c92" /></radialGradient>
+          <linearGradient id="g-pink-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f598ab" /><stop offset="100%" stop-color="#d66982" /></linearGradient>
+          <linearGradient id="g-pink-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa6b8" /><stop offset="100%" stop-color="#db728a" /></linearGradient>
+          <linearGradient id="g-pink-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eb8297" /><stop offset="100%" stop-color="#bd536d" /></linearGradient>
+          <g id="gm-pink">
+            <use href="#f-top" fill="url(#g-pink-top)" /><use href="#f-tl" fill="url(#g-pink-tl)" /><use href="#f-tr" fill="url(#g-pink-tr)" />
+            <use href="#f-table" fill="url(#g-pink-table)" />
+            <use href="#f-bot" fill="url(#g-pink-bot)" /><use href="#f-bl" fill="url(#g-pink-bl)" /><use href="#f-br" fill="url(#g-pink-br)" />
+          </g>
+          <g id="pc-pink" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-pink" /><use href="#f-hi" /></g>
+          <g id="pk-pink" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-pink" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- голубой (аква) -->
+          <linearGradient id="g-aqua-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" /><stop offset="100%" stop-color="#bae6fd" /></linearGradient>
+          <linearGradient id="g-aqua-tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0f9ff" /><stop offset="100%" stop-color="#7dd3fc" /></linearGradient>
+          <linearGradient id="g-aqua-tr" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" /><stop offset="100%" stop-color="#38bdf8" /></linearGradient>
+          <radialGradient id="g-aqua-table" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#c6ecff" /><stop offset="55%" stop-color="#7dd3fc" /><stop offset="100%" stop-color="#38a8e0" /></radialGradient>
+          <linearGradient id="g-aqua-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#0284c7" /></linearGradient>
+          <linearGradient id="g-aqua-bl" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc" /><stop offset="100%" stop-color="#0369a1" /></linearGradient>
+          <linearGradient id="g-aqua-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9" /><stop offset="100%" stop-color="#0c4a6e" /></linearGradient>
+          <g id="gm-aqua">
+            <use href="#f-top" fill="url(#g-aqua-top)" /><use href="#f-tl" fill="url(#g-aqua-tl)" /><use href="#f-tr" fill="url(#g-aqua-tr)" />
+            <use href="#f-table" fill="url(#g-aqua-table)" />
+            <use href="#f-bot" fill="url(#g-aqua-bot)" /><use href="#f-bl" fill="url(#g-aqua-bl)" /><use href="#f-br" fill="url(#g-aqua-br)" />
+          </g>
+          <g id="pc-aqua" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-aqua" /><use href="#f-hi" /></g>
+          <g id="pk-aqua" transform="scale(.32) translate(-15 -13)" stroke="#fff" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"><use href="#gm-aqua" /><use href="#f-table" fill="url(#gold-table)" /><use href="#f-hi" /></g>
+
+          <!-- лунка: точка + область нажатия -->
+          <g id="hole">
+            <circle r="1.8" fill="rgba(255,255,255,0.28)" pointer-events="none" />
+            <circle r="6" fill="transparent" pointer-events="all" />
+          </g>
+        </defs>
+
+        <polygon class="field-outline" points="56,166 146,166 191,88 146,10 56,10 11,88" fill="rgba(255,255,255,0.05)" stroke-width="1" stroke-linejoin="round" />
+
+        <path class="grid-lines" fill="none" stroke-width="0.3" stroke-linecap="round" d="
+          M65,25.6 H137 M56,41.2 H146 M47,56.8 H155 M38,72.4 H164 M29,88 H173 M38,103.6 H164 M47,119.2 H155 M56,134.8 H146 M65,150.4 H137
+          M65,25.6 L56,41.2 M65,25.6 L74,41.2 M83,25.6 L74,41.2 M83,25.6 L92,41.2 M101,25.6 L92,41.2 M101,25.6 L110,41.2 M119,25.6 L110,41.2 M119,25.6 L128,41.2 M137,25.6 L128,41.2 M137,25.6 L146,41.2
+          M56,41.2 L47,56.8 M56,41.2 L65,56.8 M74,41.2 L65,56.8 M74,41.2 L83,56.8 M92,41.2 L83,56.8 M92,41.2 L101,56.8 M110,41.2 L101,56.8 M110,41.2 L119,56.8 M128,41.2 L119,56.8 M128,41.2 L137,56.8 M146,41.2 L137,56.8 M146,41.2 L155,56.8
+          M47,56.8 L38,72.4 M47,56.8 L56,72.4 M65,56.8 L56,72.4 M65,56.8 L74,72.4 M83,56.8 L74,72.4 M83,56.8 L92,72.4 M101,56.8 L92,72.4 M101,56.8 L110,72.4 M119,56.8 L110,72.4 M119,56.8 L128,72.4 M137,56.8 L128,72.4 M137,56.8 L146,72.4 M155,56.8 L146,72.4 M155,56.8 L164,72.4
+          M38,72.4 L29,88 M38,72.4 L47,88 M56,72.4 L47,88 M56,72.4 L65,88 M74,72.4 L65,88 M74,72.4 L83,88 M92,72.4 L83,88 M92,72.4 L101,88 M110,72.4 L101,88 M110,72.4 L119,88 M128,72.4 L119,88 M128,72.4 L137,88 M146,72.4 L137,88 M146,72.4 L155,88 M164,72.4 L155,88 M164,72.4 L173,88
+          M29,88 L38,103.6 M47,88 L38,103.6 M47,88 L56,103.6 M65,88 L56,103.6 M65,88 L74,103.6 M83,88 L74,103.6 M83,88 L92,103.6 M101,88 L92,103.6 M101,88 L110,103.6 M119,88 L110,103.6 M119,88 L128,103.6 M137,88 L128,103.6 M137,88 L146,103.6 M155,88 L146,103.6 M155,88 L164,103.6 M173,88 L164,103.6
+          M38,103.6 L47,119.2 M56,103.6 L47,119.2 M56,103.6 L65,119.2 M74,103.6 L65,119.2 M74,103.6 L83,119.2 M92,103.6 L83,119.2 M92,103.6 L101,119.2 M110,103.6 L101,119.2 M110,103.6 L119,119.2 M128,103.6 L119,119.2 M128,103.6 L137,119.2 M146,103.6 L137,119.2 M146,103.6 L155,119.2 M164,103.6 L155,119.2
+          M47,119.2 L56,134.8 M65,119.2 L56,134.8 M65,119.2 L74,134.8 M83,119.2 L74,134.8 M83,119.2 L92,134.8 M101,119.2 L92,134.8 M101,119.2 L110,134.8 M119,119.2 L110,134.8 M119,119.2 L128,134.8 M137,119.2 L128,134.8 M137,119.2 L146,134.8 M155,119.2 L146,134.8
+          M56,134.8 L65,150.4 M74,134.8 L65,150.4 M74,134.8 L83,150.4 M92,134.8 L83,150.4 M92,134.8 L101,150.4 M110,134.8 L101,150.4 M110,134.8 L119,150.4 M128,134.8 L119,150.4 M128,134.8 L137,150.4 M146,134.8 L137,150.4" />
+
+        <g class="labels" font-size="4.5" font-weight="700" text-anchor="end" pointer-events="none">
+          <text x="56" y="27.1">i</text><text x="47" y="42.7">h</text><text x="38" y="58.3">g</text>
+          <text x="29" y="73.9">f</text><text x="20" y="89.5">e</text><text x="29" y="105.1">d</text>
+          <text x="38" y="120.7">c</text><text x="47" y="136.3">b</text><text x="56" y="151.9">a</text>
+        </g>
+
+        <use class="cell" data-id="65,25.6" href="#hole" x="65" y="25.6" /><use class="cell" data-id="83,25.6" href="#hole" x="83" y="25.6" /><use class="cell" data-id="101,25.6" href="#hole" x="101" y="25.6" /><use class="cell" data-id="119,25.6" href="#hole" x="119" y="25.6" /><use class="cell" data-id="137,25.6" href="#hole" x="137" y="25.6" />
+        <use class="cell" data-id="56,41.2" href="#hole" x="56" y="41.2" /><use class="cell" data-id="74,41.2" href="#hole" x="74" y="41.2" /><use class="cell" data-id="92,41.2" href="#hole" x="92" y="41.2" /><use class="cell" data-id="110,41.2" href="#hole" x="110" y="41.2" /><use class="cell" data-id="128,41.2" href="#hole" x="128" y="41.2" /><use class="cell" data-id="146,41.2" href="#hole" x="146" y="41.2" />
+        <use class="cell" data-id="47,56.8" href="#hole" x="47" y="56.8" /><use class="cell" data-id="65,56.8" href="#hole" x="65" y="56.8" /><use class="cell" data-id="83,56.8" href="#hole" x="83" y="56.8" /><use class="cell" data-id="101,56.8" href="#hole" x="101" y="56.8" /><use class="cell" data-id="119,56.8" href="#hole" x="119" y="56.8" /><use class="cell" data-id="137,56.8" href="#hole" x="137" y="56.8" /><use class="cell" data-id="155,56.8" href="#hole" x="155" y="56.8" />
+        <use class="cell" data-id="38,72.4" href="#hole" x="38" y="72.4" /><use class="cell" data-id="56,72.4" href="#hole" x="56" y="72.4" /><use class="cell" data-id="74,72.4" href="#hole" x="74" y="72.4" /><use class="cell" data-id="92,72.4" href="#hole" x="92" y="72.4" /><use class="cell" data-id="110,72.4" href="#hole" x="110" y="72.4" /><use class="cell" data-id="128,72.4" href="#hole" x="128" y="72.4" /><use class="cell" data-id="146,72.4" href="#hole" x="146" y="72.4" /><use class="cell" data-id="164,72.4" href="#hole" x="164" y="72.4" />
+        <use class="cell" data-id="29,88" href="#hole" x="29" y="88" /><use class="cell" data-id="47,88" href="#hole" x="47" y="88" /><use class="cell" data-id="65,88" href="#hole" x="65" y="88" /><use class="cell" data-id="83,88" href="#hole" x="83" y="88" /><use class="cell" data-id="101,88" href="#hole" x="101" y="88" /><use class="cell" data-id="119,88" href="#hole" x="119" y="88" /><use class="cell" data-id="137,88" href="#hole" x="137" y="88" /><use class="cell" data-id="155,88" href="#hole" x="155" y="88" /><use class="cell" data-id="173,88" href="#hole" x="173" y="88" />
+        <use class="cell" data-id="38,103.6" href="#hole" x="38" y="103.6" /><use class="cell" data-id="56,103.6" href="#hole" x="56" y="103.6" /><use class="cell" data-id="74,103.6" href="#hole" x="74" y="103.6" /><use class="cell" data-id="92,103.6" href="#hole" x="92" y="103.6" /><use class="cell" data-id="110,103.6" href="#hole" x="110" y="103.6" /><use class="cell" data-id="128,103.6" href="#hole" x="128" y="103.6" /><use class="cell" data-id="146,103.6" href="#hole" x="146" y="103.6" /><use class="cell" data-id="164,103.6" href="#hole" x="164" y="103.6" />
+        <use class="cell" data-id="47,119.2" href="#hole" x="47" y="119.2" /><use class="cell" data-id="65,119.2" href="#hole" x="65" y="119.2" /><use class="cell" data-id="83,119.2" href="#hole" x="83" y="119.2" /><use class="cell" data-id="101,119.2" href="#hole" x="101" y="119.2" /><use class="cell" data-id="119,119.2" href="#hole" x="119" y="119.2" /><use class="cell" data-id="137,119.2" href="#hole" x="137" y="119.2" /><use class="cell" data-id="155,119.2" href="#hole" x="155" y="119.2" />
+        <use class="cell" data-id="56,134.8" href="#hole" x="56" y="134.8" /><use class="cell" data-id="74,134.8" href="#hole" x="74" y="134.8" /><use class="cell" data-id="92,134.8" href="#hole" x="92" y="134.8" /><use class="cell" data-id="110,134.8" href="#hole" x="110" y="134.8" /><use class="cell" data-id="128,134.8" href="#hole" x="128" y="134.8" /><use class="cell" data-id="146,134.8" href="#hole" x="146" y="134.8" />
+        <use class="cell" data-id="65,150.4" href="#hole" x="65" y="150.4" /><use class="cell" data-id="83,150.4" href="#hole" x="83" y="150.4" /><use class="cell" data-id="101,150.4" href="#hole" x="101" y="150.4" /><use class="cell" data-id="119,150.4" href="#hole" x="119" y="150.4" /><use class="cell" data-id="137,150.4" href="#hole" x="137" y="150.4" />
+
+        <g id="ghosts" pointer-events="none"></g>
+        <g id="pieces" filter="url(#gem-shadow)"></g>
+        <g id="marks"></g>
+        <g id="hover"></g>
+      </svg>
+      </div><!-- /board-app -->
+    </div>
+
+    <div id="panel">
+      <div id="status">
+        <div id="timer"></div>
+        <div id="st-turn"></div>
+        <div id="st-count" class="hint score"></div>
+        <div id="st-score" class="hint score"></div>
+        <div id="st-hint" class="hint"></div>
+        <button id="end-turn" data-i18n="endTurn" hidden>End turn</button>
+        <div id="coord"></div>
+      </div>
+      <div id="log-head">
+        <div id="log-title" data-i18n="log">Move log</div>
+      </div>
+      <div id="log" tabindex="0" role="region" data-i18n-aria="log"></div>
+      <div id="replay-bar">
+        <button class="ib" id="rp-import" data-i18n-aria="rp.import"><svg class="ico"><use href="svg/icons.svg#sym-import" /></svg></button>
+        <button class="ib" id="rp-play" data-i18n-aria="rp.play"><svg class="ico"><use href="svg/icons.svg#sym-play" /></svg></button>
+        <button class="ib" id="rp-pause" data-i18n-aria="rp.pause"><svg class="ico"><use href="svg/icons.svg#sym-pause" /></svg></button>
+        <button class="ib" id="rp-resume" data-i18n-aria="rp.continue"><svg class="ico"><use href="svg/icons.svg#sym-continue" /></svg></button>
+        <button class="ib" id="rp-export" data-i18n-aria="rp.export"><svg class="ico"><use href="svg/icons.svg#sym-export" /></svg></button>
+        <input type="file" id="rp-file" accept=".pdn,.txt" hidden>
+      </div>
+      <div id="move-box">
+        <label class="caption" for="move-in" data-i18n="moveIn">Enter move</label>
+        <input id="move-in" type="text" maxlength="56" pattern="[a-i][1-9]([\-:][a-i][1-9])+" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" aria-describedby="move-hint" data-i18n-ph="movePh">
+        <div id="move-hint" class="sr" data-i18n="moveHint"></div>
+        <div id="move-msg"></div>
+      </div>
+      <dialog id="dlg-set" class="dlg" aria-labelledby="set-title">
+        <div class="dlg-head">
+          <h2 id="set-title" data-i18n="settings">Settings</h2>
+          <button class="dlg-x" data-close data-i18n-aria="close"><svg class="ico"><use href="svg/icons.svg#sym-close" /></svg></button>
+        </div>
+        <div class="dlg-body">
+      <div>
+        <label class="caption" for="minutes" data-i18n="timeLimit">Game time</label>
+        <input type="text" id="minutes" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1–60" pattern="^([1-9]|[1-5][0-9]|60)$" data-i18n-title="timeHint">
+      </div>
+      <div>
+        <label class="caption" for="per-side" data-i18n="perSide">Time per side</label>
+        <input type="text" id="per-side" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="0–60" pattern="^(0|[1-9]|[1-5][0-9]|60)$" data-i18n-title="perSideHint">
+      </div>
+      <div>
+        <div class="caption" data-i18n="first">First move</div>
+        <div class="row" id="firsts" role="group" data-i18n-aria="first">
+          <button data-first="red" data-i18n="first.red">Bottom</button>
+          <button data-first="blue" data-i18n="first.blue">Top</button>
+        </div>
+        <div class="caption" data-i18n="side">Side</div>
+        <div class="row" id="sides" role="group" data-i18n-aria="side">
+          <button data-side="blue" data-i18n="side.blue">Top</button>
+          <button data-side="red" data-i18n="side.red">Bottom</button>
+        </div>
+        <div class="caption" data-i18n="playAs">Your color</div>
+        <div class="row sw-row" id="my-colors" role="group" data-i18n-aria="playAs">
+          <button data-color="red" data-i18n-aria="c.red"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-red" /></svg></button>
+          <button data-color="blue" data-i18n-aria="c.blue"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-blue" /></svg></button>
+          <button data-color="green" data-i18n-aria="c.green"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-green" /></svg></button>
+          <button data-color="purple" data-i18n-aria="c.purple"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-purple" /></svg></button>
+          <button data-color="yellow" data-i18n-aria="c.yellow"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-yellow" /></svg></button>
+          <button data-color="black" data-i18n-aria="c.black"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-black" /></svg></button>
+          <button data-color="pink" data-i18n-aria="c.pink"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-pink" /></svg></button>
+          <button data-color="aqua" data-i18n-aria="c.aqua"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-aqua" /></svg></button>
+        </div>
+        <div class="caption" data-i18n="foe">Opponent color</div>
+        <div class="row sw-row" id="foe-colors" role="group" data-i18n-aria="foe">
+          <button data-color="red" data-i18n-aria="c.red"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-red" /></svg></button>
+          <button data-color="blue" data-i18n-aria="c.blue"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-blue" /></svg></button>
+          <button data-color="green" data-i18n-aria="c.green"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-green" /></svg></button>
+          <button data-color="purple" data-i18n-aria="c.purple"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-purple" /></svg></button>
+          <button data-color="yellow" data-i18n-aria="c.yellow"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-yellow" /></svg></button>
+          <button data-color="black" data-i18n-aria="c.black"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-black" /></svg></button>
+          <button data-color="pink" data-i18n-aria="c.pink"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-pink" /></svg></button>
+          <button data-color="aqua" data-i18n-aria="c.aqua"><svg class="sw" viewBox="-5 -4.5 10 9"><use href="#pc-aqua" /></svg></button>
+        </div>
+      </div>
+      <div>
+        <div class="caption" data-i18n="mode">Mode</div>
+        <div class="row" id="modes" role="group" data-i18n-aria="mode">
+          <button data-mode="bot" data-i18n="mode.bot">Bot</button>
+          <button data-mode="local" data-i18n="mode.local">One board</button>
+        </div>
+        <div class="caption" data-i18n="tie">Tie-break</div>
+        <div class="row" id="ties" role="group" data-i18n-aria="tie">
+          <button data-tie="off" data-i18n="tie.off">Off</button>
+          <button data-tie="on" data-i18n="tie.on">On</button>
+        </div>
+        <div class="caption" data-i18n="theme">Theme</div>
+        <div class="row" id="themes" role="group" data-i18n-aria="theme">
+          <button data-theme="sand" data-i18n="th.sand">Sand</button>
+          <button data-theme="blue" data-i18n="th.blue">Blue</button>
+          <button data-theme="dark" data-i18n="th.dark">Dark</button>
+        </div>
+      </div>
+        </div>
+        <div class="dlg-foot">
+          <button id="set-apply" data-i18n="apply">Apply</button>
+          <button data-close data-i18n="close">Close</button>
+        </div>
+      </dialog>
+    </div>
+  </div>
+
+  
+</main>
+<dialog id="dlg-warn" class="dlg" aria-labelledby="warn-title">
+  <div class="dlg-head">
+    <h2 id="warn-title" data-i18n="rp.warnTitle">Replay</h2>
+  </div>
+  <div class="dlg-body"><p data-i18n="rp.warn">The current game will be paused.</p></div>
+  <div class="dlg-foot">
+    <button data-close data-i18n="close">Close</button>
+    <button id="warn-go" data-i18n="rp.go">Continue</button>
+  </div>
+</dialog>
+<dialog id="dlg-net" class="dlg" aria-labelledby="net-title">
+  <div class="dlg-head">
+    <h2 id="net-title" data-i18n="net">Online game</h2>
+    <button class="dlg-x" data-close data-i18n-aria="close"><svg class="ico"><use href="svg/icons.svg#sym-close" /></svg></button>
+  </div>
+  <div class="dlg-body">
+    <button id="net-create" autofocus><svg class="ico"><use href="svg/icons.svg#sym-players" /></svg><span data-i18n="net.create">Invite</span></button>
+    <div id="net-out" hidden>
+      <label for="net-link" data-i18n="net.send">Send this invitation:</label>
+      <input type="text" id="net-link" readonly>
+      <button id="net-copy" data-i18n="net.copy">Copy</button>
+    </div>
+    <hr class="dlg-sep">
+    <label for="net-code" data-i18n="net.enter">Enter the game link</label>
+    <input type="text" id="net-code" maxlength="300">
+    <button id="net-join" data-i18n="net.join">Join</button>
+    <div id="net-info" role="status"></div>
+  </div>
+</dialog>
+<dialog id="dlg-rules" class="dlg dlg-doc" aria-labelledby="rules-title">
+  <div class="dlg-head">
+    <h2 id="rules-title" data-i18n="rules">Rules</h2>
+    <button class="dlg-x" data-close data-i18n-aria="close"><svg class="ico"><use href="svg/icons.svg#sym-close" /></svg></button>
+  </div>
+  <div class="dlg-body"><iframe data-doc="rules.html" data-i18n-aria="rules"></iframe></div>
+  <div class="dlg-foot"><button data-close data-i18n="close">Close</button></div>
+</dialog>
+<dialog id="dlg-about" class="dlg dlg-doc" aria-labelledby="about-title">
+  <div class="dlg-head">
+    <h2 id="about-title" data-i18n="about">About the game</h2>
+    <button class="dlg-x" data-close data-i18n-aria="close"><svg class="ico"><use href="svg/icons.svg#sym-close" /></svg></button>
+  </div>
+  <div class="dlg-body"><iframe data-doc="about.html" data-i18n-aria="about"></iframe></div>
+  <div class="dlg-foot"><button data-close data-i18n="close">Close</button></div>
+</dialog>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/a11y.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/pdn.js"></script>
+<script src="js/replay.js"></script>
+<script type="module" src="js/net.js"></script>
+</body>
+</html>

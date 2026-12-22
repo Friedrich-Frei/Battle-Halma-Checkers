@@ -1,0 +1,8 @@
+{
+  "default": "en",
+  "packs": {
+    "en": "lang/en/en.json",
+    "de": "lang/de/de.json",
+    "ru": "lang/ru/ru.json"
+  }
+}

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spielregeln — Battle Halma Checkers</title>
+  <link rel="stylesheet" href="../../css/doc.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Spielregeln</h1>
+      <p>
+        Dame auf einem sechseckigen Brett aus 61 Feldern. Unten — die vollständige Übersicht für Spieler:
+        wie Steine ziehen, wie Schlagketten funktionieren, wann ein Stein zur Dame wird,
+        wie Punkte gezählt werden und wann eine Partie endet.
+      </p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Inhalt">
+        <h2>Inhalt</h2>
+        <ol>
+          <li><a href="#board">Brett und Bezeichnungen</a></li>
+          <li><a href="#sides">Seiten und Start</a></li>
+          <li><a href="#moves">Züge einfacher Steine</a></li>
+          <li><a href="#captures">Schlagketten</a></li>
+          <li><a href="#promotion">Umwandlung zur Dame</a></li>
+          <li><a href="#king">Dame</a></li>
+          <li><a href="#goal">Ziel und Wertung</a></li>
+          <li><a href="#end">Partieende</a></li>
+          <li><a href="#timers">Timer und Modi</a></li>
+          <li><a href="#notation">Zugnotation</a></li>
+          <li><a href="#forbidden">Was verboten ist</a></li>
+          <li><a href="#cheatsheet">Kurzübersicht</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <section class="card" id="board">
+          <h2>1. Brett und Bezeichnungen</h2>
+          <p>
+            Gespielt wird auf einem sechseckigen Brett aus <strong>61 Feldern</strong>.
+            Reihen sind von unten nach oben mit Buchstaben von <code>a</code> bis <code>i</code> bezeichnet.
+            Reihenlängen:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Reihe</th>
+                <th>Länge</th>
+                <th>Felder</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>a</code></td><td>5</td><td><code>a1</code>–<code>a5</code></td></tr>
+              <tr><td><code>b</code></td><td>6</td><td><code>b1</code>–<code>b6</code></td></tr>
+              <tr><td><code>c</code></td><td>7</td><td><code>c1</code>–<code>c7</code></td></tr>
+              <tr><td><code>d</code></td><td>8</td><td><code>d1</code>–<code>d8</code></td></tr>
+              <tr><td><code>e</code></td><td>9</td><td><code>e1</code>–<code>e9</code></td></tr>
+              <tr><td><code>f</code></td><td>8</td><td><code>f1</code>–<code>f8</code></td></tr>
+              <tr><td><code>g</code></td><td>7</td><td><code>g1</code>–<code>g7</code></td></tr>
+              <tr><td><code>h</code></td><td>6</td><td><code>h1</code>–<code>h6</code></td></tr>
+              <tr><td><code>i</code></td><td>5</td><td><code>i1</code>–<code>i5</code></td></tr>
+            </tbody>
+          </table>
+          <p>
+            Innerhalb einer Reihe werden Felder von links nach rechts nummeriert. Die genaue Feldkoordinate
+            wird beim Daraufzeigen in der Statusleiste angezeigt.
+          </p>
+          <div class="note">
+            <span class="label">Richtungen</span>
+            <p>
+              Auf dem Brett gibt es 6 Richtungen: links, rechts, vorn-links,
+              vorn-rechts, hinten-links, hinten-rechts.
+              Für <strong>Unten</strong> ist «vorn» — Richtung Reihe <code>i</code>.
+              Für <strong>Oben</strong> ist «vorn» — Richtung Reihe <code>a</code>.
+              An den Bretträndern können Richtungen fehlen.
+            </p>
+          </div>
+          <p>
+            Ein <strong>Strahl</strong> ist eine Folge von Feldern in einer Richtung
+            bis zum Brettrand oder bis zum ersten besetzten Feld. Strahlen sind wichtig für die Dame.
+          </p>
+        </section>
+
+        <section class="card" id="sides">
+          <h2>2. Seiten und Start</h2>
+          <p>
+            Es gibt zwei Seiten: <strong>Unten</strong> und <strong>Oben</strong>.
+            Jede Seite hat <strong>18 Steine</strong>.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Seite</th>
+                <th>Startreihen</th>
+                <th>Gegnerisches Lager</th>
+                <th>Letzte Reihe für Dame</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Unten</strong></td>
+                <td><code>a</code>, <code>b</code>, <code>c</code></td>
+                <td><code>g</code>, <code>h</code>, <code>i</code></td>
+                <td><code>i</code></td>
+              </tr>
+              <tr>
+                <td><strong>Oben</strong></td>
+                <td><code>g</code>, <code>h</code>, <code>i</code></td>
+                <td><code>a</code>, <code>b</code>, <code>c</code></td>
+                <td><code>a</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Den ersten Zug macht standardmäßig Unten. Die Zugreihenfolge kann
+            in den Einstellungen festgelegt werden.
+          </p>
+          <p>
+            Spielmodi: gegen Bot, im Netzwerk oder an einem Brett.
+          </p>
+        </section>
+
+        <section class="card" id="moves">
+          <h2>3. Züge einfacher Steine</h2>
+          <p>
+            Ein einfacher Stein führt pro Zug genau eine von drei Aktionen aus:
+            Schritt, Sprung über eigenen Stein oder Schlag.
+          </p>
+
+          <h3>Schritt ohne Sprung</h3>
+          <ul>
+            <li>Wechsel auf ein benachbartes freies Feld.</li>
+            <li>Erlaubt sind 4 Richtungen: links, rechts, vorn-links, vorn-rechts.</li>
+            <li>Rückwärtsziehen ist nicht erlaubt.</li>
+          </ul>
+
+          <h3>Sprung über eigenen Stein</h3>
+          <ul>
+            <li>
+              Sprung über einen benachbarten <strong>eigenen</strong> Stein in einer derselben
+              4 Richtungen.
+            </li>
+            <li>
+              Der Stein landet auf dem <strong>nächsten Feld direkt hinter dem übersprungenen</strong>.
+              Dieses Feld muss frei sein.
+            </li>
+            <li>Sprungketten über eigene Steine sind verboten.</li>
+            <li>Nach einem solchen Sprung geht der Zug sofort an den Gegner über.</li>
+          </ul>
+
+          <div class="warn">
+            <span class="label">Nur für einfache Steine</span>
+            <p>
+              Der Sprung über einen eigenen Stein steht <strong>nur einfachen Steinen</strong> offen.
+              Die Dame hat diesen Zug nicht: sie zieht entweder entlang des Strahls auf freie
+              Felder oder schlägt über den ersten gegnerischen Stein auf dem Strahl. Mehr dazu —
+              in <a href="#king">Abschnitt 6</a>.
+            </p>
+          </div>
+
+          <h3>Schlag</h3>
+          <ul>
+            <li>
+              Sprung über einen benachbarten <strong>gegnerischen</strong> Stein in einer der 6 Richtungen,
+              einschließlich rückwärts.
+            </li>
+            <li>
+              Der Stein landet auf dem <strong>nächsten Feld direkt hinter dem geschlagenen</strong>.
+              Dieses Feld muss frei sein.
+            </li>
+            <li>Der geschlagene Stein wird sofort vom Brett entfernt.</li>
+            <li>Der Schlag kann als Kette fortgesetzt werden.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Wichtig</span>
+            <p>
+              Schlagen ist <strong>optional</strong>. Wenn Sie schlagen können, dürfen Sie trotzdem
+              einen Schritt oder Sprung über einen eigenen Stein ausführen, falls legal.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="captures">
+          <h2>4. Schlagketten</h2>
+          <p>
+            Eine Kette sind mehrere Schläge desselben Steins hintereinander.
+            Ein Sprung über einen gegnerischen Stein heißt <strong>Glied</strong> der Kette.
+          </p>
+          <ul>
+            <li>Nach jedem Glied wird der geschlagene Stein sofort entfernt.</li>
+            <li>In der Kette darf die Richtung bei jedem Glied gewechselt werden.</li>
+            <li>Derselbe gegnerische Stein darf in einem Zug nicht zweimal geschlagen werden.</li>
+            <li>
+              Nach dem ersten Schlag können Sie freiwillig anhalten, auch wenn
+              eine Fortsetzung möglich ist. Das Anhalten beendet den Zug.
+            </li>
+            <li>Gibt es keine Fortsetzung, endet die Kette automatisch.</li>
+            <li>
+              Vor dem ersten Schlag gilt ein Verzicht auf den Schlag nicht als Zug: die Steinauswahl
+              wird aufgehoben, das Zugrecht wechselt nicht.
+            </li>
+            <li>
+              Nach Beginn der Kette ist kein Schritt und kein Sprung über eigene Steine erlaubt:
+              die Kette wird fortgesetzt oder beendet.
+            </li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Geltungsbereich</span>
+            <p>
+              Die Regeln dieses Abschnitts gelten für einfache Steine und Damen.
+              Besonderheiten bei Schlagketten der Dame stehen in
+              <a href="#king-chains">Abschnitt 6.1</a>.
+            </p>
+          </div>
+
+          <div class="warn">
+            <span class="label">Kettenlimit</span>
+            <p>
+              Die maximale Kettenlänge beträgt <strong>18 Glieder</strong>.
+              Nach dem 18. Glied endet die Kette automatisch und der Zug geht
+              an den Gegner über. Der Versuch eines 19. Glieds wird abgelehnt.
+              Das Limit gilt für einfache Steine und Damen.
+            </p>
+          </div>
+
+          <div class="example">
+            <span class="label">Beispiel</span>
+            <p>
+              Sie sind über einen gegnerischen Stein gesprungen. Es entsteht die Möglichkeit, über einen weiteren zu springen.
+              Sie können die Kette fortsetzen oder den Zug beenden. Beenden Sie den Zug,
+              geht das Zugrecht an den Gegner über, selbst wenn noch ein Schlag möglich war.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="promotion">
+          <h2>5. Umwandlung zur Dame</h2>
+          <p>
+            Ein einfacher Stein wird zur Dame, wenn das letzte Feld seines Zuges
+            auf der letzten Reihe des gegnerischen Lagers liegt:
+          </p>
+          <ul>
+            <li>für Unten — Reihe <code>i</code>;</li>
+            <li>für Oben — Reihe <code>a</code>.</li>
+          </ul>
+          <p>
+            Diese Regel gilt für Schritt, Sprung über eigenen Stein und den Abschluss
+            einer Schlagkette.
+          </p>
+
+          <div class="warn">
+            <span class="label">Bitte beachten</span>
+            <p>
+              Erreicht ein Stein die letzte Reihe <strong>mitten in einer Kette</strong>,
+              verlässt sie aber wieder, wird er <strong>nicht zur Dame</strong>.
+              Beendet er dagegen die Kette auf der letzten Reihe — wird er zur Dame
+              nach Zugende. Bis zum Ende der laufenden Kette agiert ein solcher Stein
+              als einfacher Stein.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="king">
+          <h2>6. Dame</h2>
+          <p>
+            Die Dame behält ihren Status bis Partieende. Verlässt sie die letzte
+            Reihe, geht der Status nicht verloren.
+          </p>
+          <ul>
+            <li>
+              Die Dame zieht in jeder der 6 Richtungen über beliebig viele freie
+              Felder entlang des Strahls.
+            </li>
+            <li>Über Steine zieht die Dame nicht hinweg.</li>
+            <li>
+              Der Sprung über einen eigenen Stein ist der Dame nicht erlaubt.
+              Der Zug «Sprung über eigenen» aus <a href="#moves">Abschnitt 3</a> gilt
+              nur für einfache Steine. Die Dame hat nur zwei Aktionstypen:
+              Zug entlang des Strahls auf freie Felder und Schlag über den ersten gegnerischen
+              Stein auf dem Strahl.
+            </li>
+            <li>
+              Die Dame schlägt nur über den ersten angetroffenen gegnerischen Stein auf dem Strahl.
+            </li>
+            <li>
+              Nach dem Überspringen des gegnerischen Steins kann die Dame auf jedes freie
+              Feld dahinter landen — bis zum nächsten besetzten Feld oder Brettrand.
+            </li>
+            <li>
+              Steht zuerst ein eigener Stein auf dem Strahl, ist ein Schlag auf diesem Strahl unmöglich.
+            </li>
+            <li>Schlagen ist für die Dame optional.</li>
+            <li>
+              In einer Schlagkette darf die Dame den Strahl zwischen Gliedern wechseln, aber nicht
+              denselben Stein zweimal pro Zug schlagen.
+            </li>
+            <li>Der geschlagene Stein wird sofort entfernt.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Einfach gesagt</span>
+            <p>
+              Die Dame ist ein «Weitbereichsstein»: sie sieht den ersten gegnerischen Stein auf dem Strahl,
+              überspringt ihn und wählt ein freies Feld dahinter. Eigene und
+              gegnerische Steine auf dem Strahl blockieren die Bewegung. Über eigene Steine springen,
+              wie ein einfacher Stein, kann die Dame nicht.
+            </p>
+          </div>
+
+          <h3 id="king-chains">6.1. Schlagkette der Dame</h3>
+          <p>
+            Eine Schlagkette der Dame unterliegt den allgemeinen Kettenregeln aus
+            <a href="#captures">Abschnitt 4</a>, aber jedes Glied folgt
+            der Regel für den Einzelschlag der Dame.
+          </p>
+          <ul>
+            <li>
+              <strong>Jedes Glied</strong> der Dame-Kette folgt der Regel für den
+              Einzelschlag der Dame: die Dame überspringt den ersten angetroffenen
+              gegnerischen Stein auf dem gewählten Strahl und landet auf einem freien Feld dahinter.
+            </li>
+            <li>
+              Nach jedem Glied bleibt die Dame auf dem gewählten Feld, und
+              <strong>der nächste Strahl wird ab dort gemessen</strong>.
+            </li>
+            <li>
+              <strong>Eigene Steine blockieren den Strahl auch beim Schlagen</strong>: steht zuerst
+              ein eigener Stein auf dem Strahl, ist ein Schlag auf diesem Strahl unmöglich.
+            </li>
+            <li>
+              Der geschlagene Stein wird sofort entfernt, daher gilt sein Feld in derselben
+              Kette als frei.
+            </li>
+            <li>
+              Die Dame darf den Strahl zwischen Gliedern wechseln und nicht denselben
+              Stein zweimal pro Zug schlagen.
+            </li>
+            <li>
+              Nach dem ersten Schlag kann die Dame die Kette freiwillig stoppen,
+              auch wenn eine Fortsetzung möglich ist.
+            </li>
+            <li>
+              Die maximale Kettenlänge beträgt <strong>18 Glieder</strong>; nach dem 18. Glied
+              endet die Kette automatisch.
+            </li>
+            <li>
+              Der Dame-Status ändert sich in der Kette nicht: keine Umwandlung und kein Verlust.
+            </li>
+          </ul>
+
+          <div class="example">
+            <span class="label">Beispiel</span>
+            <p>
+              Die Dame steht auf einem Strahl, der erste gegnerische Stein liegt drei Felder entfernt.
+              Die Dame überspringt ihn und landet auf einem freien Feld dahinter.
+              Vom neuen Feld wählt sie einen neuen Strahl: liegt dort zuerst ein
+              gegnerischer Stein und dahinter ein freies Feld, kann die Kette fortgesetzt werden.
+              Liegt zuerst ein eigener Stein — ist dieser Strahl für den Schlag blockiert.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="goal">
+          <h2>7. Ziel und Wertung</h2>
+          <p>
+            Ziel ist es, so viele eigene Steine wie möglich im gegnerischen Lager zu platzieren.
+          </p>
+          <ul>
+            <li>
+              In die Wertung gehen alle eigenen Steine im gegnerischen Lager ein:
+              einfache und Damen.
+            </li>
+            <li>Jeder Stein zählt <strong>1 Punkt</strong>. Die Dame gibt keine Bonuspunkte.</li>
+            <li>
+              Bei voller Besetzung aller 18 Felder des gegnerischen Lagers gibt es keinen Sofortsieg:
+              die Partie läuft bis zu den Endbedingungen.
+            </li>
+            <li>
+              Steine können aus dem gegnerischen Lager gezogen werden, zählen dann aber nicht mehr
+              in der Wertung.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="end">
+          <h2>8. Partieende</h2>
+          <p>
+            Eine Partie endet nach einer der untenstehenden Regeln. Treffen mehrere Bedingungen
+            zugleich zu, gilt die Priorität: individueller Timer → keine
+            Steine oder Züge → 40-Halbzug-Regel → dreifache Wiederholung →
+            Gesamttimer der Partie.
+          </p>
+
+          <h3>Individueller Timer</h3>
+          <p>
+            Läuft der individuelle Timer einer Seite ab, verliert sie
+            sofort, unabhängig von der Steinzahl im gegnerischen Lager.
+            Laufen beide individuellen Timer gleichzeitig ab — Remis.
+          </p>
+
+          <h3>Vernichtung oder Blockade</h3>
+          <p>
+            Eine Seite verliert, wenn sie keine Steine mehr hat oder zu Beginn ihres Zuges
+            keinen legalen Zug besitzt: Schritt, Sprung über eigenen, Schlag oder Damezug.
+          </p>
+
+          <h3>40-Halbzug-Regel</h3>
+          <p>
+            Ein <strong>Halbzug</strong> ist ein abgeschlossener Zug einer Seite.
+            Der Zähler steigt nach jedem abgeschlossenen Zug.
+          </p>
+          <p>Der Zähler wird nur zurückgesetzt durch:</p>
+          <ul>
+            <li>jeden Schlag, einschließlich Dame-Schlag;</li>
+            <li>
+              einen schlaglosen Schritt eines einfachen Steins auf ein Nachbarfeld <strong>vorwärts</strong>.
+            </li>
+          </ul>
+          <p>Den Zähler setzen nicht zurück:</p>
+          <ul>
+            <li>Seit- und Rückwärtsschritte eines einfachen Steins;</li>
+            <li>Sprünge über eigene Steine;</li>
+            <li>alle Damezüge ohne Schlag;</li>
+            <li>Vorwärtsschritte der Dame ohne Schlag.</li>
+          </ul>
+          <p>
+            Erreicht der Zähler nach einem abgeschlossenen Zug 40 und der Zug hat ihn nicht zurückgesetzt,
+            endet die Partie sofort nach der 40-Halbzug-Regel.
+          </p>
+
+          <h3>Dreifache Wiederholung</h3>
+          <p>
+            Die Stellung wird an der Zuggrenze nach Abschluss der Kette erfasst.
+            Der Stellungsschlüssel umfasst nur:
+          </p>
+          <ul>
+            <li>Koordinaten aller Steine;</li>
+            <li>Zugehörigkeit der Steine;</li>
+            <li>Steintyp: einfach oder Dame;</li>
+            <li>Zugrecht.</li>
+          </ul>
+          <p>
+            Timer, 40-Halbzug-Zähler und Historie gehören nicht zum Schlüssel.
+            Beim dritten Auftreten desselben Schlüssels endet die Partie sofort
+            durch Wiederholung.
+          </p>
+
+          <h3>Gesamttimer der Partie</h3>
+          <p>
+            Läuft der Gesamttimer der Partie ab, wird die Steinzahl im gegnerischen
+            Lager verglichen. Bei Gleichstand — Remis, sofern in der Lobby kein Tiebreak gesetzt ist.
+          </p>
+
+          <h3>Tiebreak</h3>
+          <p>Ist der Tiebreak aktiviert, werden verglichen:</p>
+          <ol>
+            <li>mehr Damen auf dem Brett bei einer Seite;</li>
+            <li>danach höhere Summe der «Tiefe» der Steine im gegnerischen Lager.</li>
+          </ol>
+          <p>
+            Tiefe ist, um wie viele Reihen ein Stein ins gegnerische Lager
+            von dessen nahem Rand vorgerückt ist:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Seite</th>
+                <th>Tiefe 1</th>
+                <th>Tiefe 2</th>
+                <th>Tiefe 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unten im Lager <code>g</code>–<code>i</code></td>
+                <td><code>g</code></td>
+                <td><code>h</code></td>
+                <td><code>i</code></td>
+              </tr>
+              <tr>
+                <td>Oben im Lager <code>a</code>–<code>c</code></td>
+                <td><code>c</code></td>
+                <td><code>b</code></td>
+                <td><code>a</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Summiert werden nur eigene Steine im gegnerischen Lager.
+            Bleibt Gleichstand — Remis.
+          </p>
+        </section>
+
+        <section class="card" id="timers">
+          <h2>9. Timer und Modi</h2>
+          <p>
+            Eine neue Partie wartet auf den ersten bestätigten Zug. Der Timer startet
+            <strong>nach Bestätigung des ersten Zuges</strong>, nicht beim Auswählen des Steins.
+            Ist der erste Zug eine Schlagkette, startet der Timer nach Bestätigung
+            des Kettenendes.
+          </p>
+          <p>
+            «Neues Spiel» setzt Brett, Zähler und Timer auf den Start zurück, ohne
+            Einstellungen zu ändern.
+          </p>
+
+          <h3>Lokales Brett</h3>
+          <p>Bei Schlagketten wird der Zug explizit beendet:</p>
+          <ul>
+            <li>durch erneuten Klick auf den aktiven Stein nach mindestens einem Schlag;</li>
+            <li>oder über die Schaltfläche «Zug beenden».</li>
+          </ul>
+          <p>
+            Vor dem ersten Schlag hebt ein erneuter Klick auf den aktiven Stein die Auswahl auf,
+            statt den Zug zu beenden. Der Timer wechselt bei Zugbestätigung.
+          </p>
+
+        <h3>Netzwerk</h3>
+        <p>
+          Wahrheitsquelle ist der abgestimmte Partiestatus bei beiden Spielern.
+          Jeder Client speichert eine vollständige Kopie des Bretts und prüft
+          jeden Zug selbstständig nach denselben Regeln. Ein illegaler Zug wird
+          vom Empfänger abgelehnt: der Stein bleibt stehen, in der Statusleiste erscheint eine Meldung.
+          Bei Stellungsabweichung wird die Partie pausiert und die Abweichung
+          in der Statusleiste angezeigt.
+        </p>
+        <p>
+          Timer, Wiederholungsschlüssel, Kettenlimit und Endbedingungen
+          werden bei jedem Spieler lokal nach denselben deterministischen Regeln berechnet.
+        </p>
+        <ul>
+          <li>Bei Verbindungsabbruch wird eine Pause gesetzt, die Uhren halten in der Pause an.</li>
+          <li>
+            Das Reconnect-Fenster beträgt standardmäßig <strong>60 Sekunden</strong>,
+            sofern in der Lobby nichts anderes festgelegt ist.
+          </li>
+          <li>
+            Kehrt eine Seite im Reconnect-Fenster nicht zurück, wird ihr eine
+            technische Niederlage gewertet.
+          </li>
+          <li>Kehren beide Seiten gleichzeitig nicht zurück — Remis.</li>
+        </ul>
+        <p>Beim Reconnect:</p>
+        <ul>
+          <li>bleibt der Kettenstatus nach dem letzten bestätigten Glied erhalten;</li>
+          <li>gab es mindestens einen Schlag, kann der Spieler die Kette fortsetzen oder beenden;</li>
+          <li>gab es noch keinen Schlag, wird die Steinauswahl aufgehoben;</li>
+          <li>der Versuch eines 19. Glieds wird abgelehnt.</li>
+        </ul>
+        </section>
+
+        <section class="card" id="notation">
+          <h2>10. Zugnotation</h2>
+          <p>
+            Züge im Partieprotokoll werden in Kurznotation erfasst.
+            Sie dient für Zugverlauf, Analyse und Wiederholungen.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Aktion</th>
+                <th>Notation</th>
+                <th>Zeichen</th>
+                <th>Bedeutung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Schritt</td>
+                <td><code>d4−d5</code></td>
+                <td>Minus</td>
+                <td>einfacher Zug auf ein Nachbarfeld</td>
+              </tr>
+              <tr>
+                <td>Sprung über eigenen</td>
+                <td><code>d4:d5</code></td>
+                <td>Doppelpunkt</td>
+                <td>Sprung über eigenen Stein, ohne Entfernung</td>
+              </tr>
+              <tr>
+                <td>Schlag</td>
+                <td><code>d4×d5</code></td>
+                <td>Kreuz</td>
+                <td>Sprung über gegnerischen Stein, mit Entfernung</td>
+              </tr>
+              <tr>
+                <td>Schlagkette</td>
+                <td><code>e5×g7×i5</code></td>
+                <td>Kreuz zwischen Gliedern</td>
+                <td>mehrere Schläge hintereinander mit einem Stein</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>Der Zug wird vom Startfeld des Steins zum Zielfeld notiert.</li>
+            <li>Eine Schlagkette wird als eine Kette notiert: <code>e5×g7×i5</code>.</li>
+            <li>Für die Dame gilt dieselbe Notation.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="forbidden">
+          <h2>11. Was verboten ist</h2>
+          <p>
+            Die folgenden Aktionen werden ohne Änderung des Brettzustands abgelehnt:
+          </p>
+          <ul>
+            <li>Zug mit der falschen Seite;</li>
+            <li>Zug nach Partieende;</li>
+            <li>Schritt auf ein besetztes Feld;</li>
+            <li>Rückwärtsschritt eines einfachen Steins;</li>
+            <li>Sprungketten über eigene Steine;</li>
+            <li>Sprung der Dame über einen eigenen Stein;</li>
+            <li>Schlag über einen eigenen Stein;</li>
+            <li>Schlag ohne freies Feld direkt hinter dem übersprungenen Stein;</li>
+            <li>Zug der Dame über einen Stein;</li>
+            <li>erneutes Entfernen desselben Steins in einer Kette;</li>
+            <li>19. Glied einer Kette;</li>
+            <li>jeder Zug außerhalb der oben beschriebenen Regeln.</li>
+          </ul>
+
+          <div class="danger">
+            <span class="label">Technische Codes</span>
+            <p>
+              In der Oberfläche können Fehlercodes erscheinen:
+              <code>ILLEGAL_MOVE</code>, <code>NOT_YOUR_TURN</code>,
+              <code>GAME_OVER</code>, <code>CAPTURE_CHAIN_LIMIT_REACHED</code>,
+              <code>RECONNECT_TIMEOUT</code>.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="cheatsheet">
+          <h2>12. Kurzübersicht</h2>
+          <div class="checklist">
+            <div class="item">
+              <strong>Einfacher Stein</strong>
+              Schritt vorwärts oder seitwärts, Sprung über eigenen, Schlag über gegnerischen. Rückwärts — nur als Schlag.
+            </div>
+            <div class="item">
+              <strong>Schlag</strong>
+              Optional. Als Kette fortsetzbar, Richtungswechsel erlaubt, aber keinen Stein zweimal entfernen.
+            </div>
+            <div class="item">
+              <strong>Kette</strong>
+              Nach dem ersten Schlag anhaltbar. Maximal 18 Glieder, nach dem 18. endet der Zug automatisch.
+            </div>
+            <div class="item">
+              <strong>Dame</strong>
+              Zieht beliebig weit in 6 Richtungen. Schlägt den ersten gegnerischen Stein auf dem Strahl und landet auf einem freien Feld dahinter.
+            </div>
+            <div class="item">
+              <strong>Dame und eigener Stein</strong>
+              Die Dame <strong>springt nicht über eigene Steine</strong>, weder beim Ziehen noch beim Schlagen. Sprung über eigenen — nur für einfache Steine.
+            </div>
+            <div class="item">
+              <strong>Dame-Kette</strong>
+              Jedes Glied nach der Einzelschlag-Regel der Dame. Neuer Strahl ab neuer Position. Eigene Steine blockieren den Strahl. Limit 18 Glieder.
+            </div>
+            <div class="item">
+              <strong>Umwandlung</strong>
+              Nur wenn das letzte Feld des Zuges die letzte Reihe des gegnerischen Lagers ist: <code>i</code> für Unten, <code>a</code> für Oben.
+            </div>
+            <div class="item">
+              <strong>Ziel</strong>
+              Mehr eigene Steine im gegnerischen Lager. Jeder Stein zählt 1 Punkt, Dame ohne Bonus.
+            </div>
+            <div class="item">
+              <strong>40 Halbzüge</strong>
+              Setzt nur Schlag oder Vorwärtsschritt eines einfachen Steins zurück. Damezüge ohne Schlag nicht.
+            </div>
+            <div class="item">
+              <strong>Wiederholung</strong>
+              Dreimal derselbe Schlüssel: Steine, Zugehörigkeit, Typ, Zugrecht.
+            </div>
+            <div class="item">
+              <strong>Timer</strong>
+              Individueller Timer hat Priorität. Gesamttimer — Vergleich der Steine im Lager.
+            </div>
+            <div class="item">
+              <strong>Netzwerk</strong>
+              Server ist Wahrheitsquelle. Bei Abbruch — Pause und Reconnect-Fenster standardmäßig 60 Sekunden.
+            </div>
+            <div class="item">
+              <strong>Zugnotation</strong>
+              <code>d4−d5</code> — Schritt, <code>d4:d5</code> — Sprung über eigenen, <code>d4×d5</code> — Schlag, <code>e5×g7×i5</code> — Schlagkette.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      Spielregeln auf dem sechseckigen Brett. Weicht etwas in der Oberfläche von dieser Seite ab —
+      richten Sie sich nach der serverseitigen Zugprüfung und der Meldung in der Statusleiste.
+    </footer>
+  </div>
+</body>
+</html>

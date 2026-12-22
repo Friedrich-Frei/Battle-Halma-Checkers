@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the Game — Battle Halma Checkers</title>
+  <link rel="stylesheet" href="../../css/doc.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>About the Game</h1>
+      <p>
+        <strong>Battle Halma Checkers</strong> — a game for two on a hexagonal board
+        of 61 holes: Halma steps and jumps are combined with checker captures.
+        Play against a bot or over the network — directly with another player, without a game server.
+      </p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#about">What kind of game this is</a></li>
+          <li><a href="#modes">Game modes</a></li>
+          <li><a href="#network">Network play (P2P)</a></li>
+          <li><a href="#mouse">Mouse controls</a></li>
+          <li><a href="#ui">Interface and settings</a></li>
+          <li><a href="#pdn">Move log and PDN</a></li>
+          <li><a href="#keyboard">Keyboard and screen readers</a></li>
+          <li><a href="#tech">Technical requirements</a></li>
+          <li><a href="#troubles">If something went wrong</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <section class="card" id="about">
+          <h2>1. What kind of game this is</h2>
+          <p>
+            <strong>Battle Halma Checkers</strong> — a board game for two
+            on a hexagonal board of 61 holes. It combines two mechanics:
+            Halma steps and jumps and checker captures.
+          </p>
+          <ul>
+            <li>Each side has 18 pieces.</li>
+            <li>The goal is to occupy as many holes as possible in the opponent's camp.</li>
+            <li>Regular pieces move forward and sideways, jump over their own and capture enemy pieces.</li>
+            <li>On the back row of the opponent's camp, a piece becomes a king.</li>
+            <li>Captures are optional; a capture chain is up to 18 links.</li>
+          </ul>
+          <p>
+            Full rules — in a separate document:
+            <a class="inline" href="rules.html">Game regulations</a>.
+          </p>
+        </section>
+
+        <section class="card" id="modes">
+          <h2>2. Game modes</h2>
+          <div class="cards">
+            <div class="item">
+              <strong>Against a bot</strong>
+              A match against the computer. Suitable for getting used to the board,
+              rules, and controls.
+            </div>
+            <div class="item">
+              <strong>Over the network (P2P)</strong>
+              A match with another player via a link. The connection goes directly
+              between players via WebRTC; there is no game server.
+            </div>
+            <div class="item">
+              <strong>On one board</strong>
+              A local match on one device: players take turns
+              on the same screen.
+            </div>
+          </div>
+          <p class="muted">
+            The mode is selected in the interface before starting a match.
+          </p>
+        </section>
+
+        <section class="card" id="network">
+          <h2>3. Network play (P2P)</h2>
+
+          <div class="ok">
+            <span class="label">How it works</span>
+            <p>
+              A network match goes <strong>directly between two players</strong>
+              via WebRTC. There is no game server — both clients are equal.
+              A public signaling service is used only for "introduction"
+              of players at the start of a match; moves themselves and the match state are transmitted directly.
+            </p>
+          </div>
+
+          <h3>Create a room</h3>
+          <ol>
+            <li>Click the button with two people above the board.</li>
+            <li>
+              Click "Invite" — a link of the form
+              <code>…/index.html#code</code> will appear in the window.
+            </li>
+            <li>Copy it with the "Copy" button and send it to the opponent.</li>
+            <li>The match will start as soon as the opponent opens the link.</li>
+          </ol>
+
+          <h3>Join</h3>
+          <ul>
+            <li>Open the received link, or</li>
+            <li>
+              paste the link (or the code after <code>#</code>) into the field in the same window
+              and click "Join".
+            </li>
+          </ul>
+
+          <h3>Roles</h3>
+          <ul>
+            <li>
+              <strong>Room host</strong> — the one who created the game: clicked
+              "Invite" and received the link. They choose the side, first move,
+              match time, and color of their pieces, and also start new matches.
+            </li>
+            <li>
+              <strong>Guest</strong> — the one who joined via the link. They choose
+              only their color among the available ones.
+            </li>
+            <li>
+              To pass the first move to the opponent, the host chooses the other side
+              in the "First move" section.
+            </li>
+          </ul>
+
+          <h3>Move verification</h3>
+          <ul>
+            <li>
+              The source of truth is the agreed match state at both players.
+              Each client stores a full copy of the board and independently checks
+              every move according to the same rules.
+            </li>
+            <li>
+              An illegal move is rejected on the receiver's side: the piece stays
+              in place, a message appears in the status panel.
+            </li>
+            <li>
+              If the sides diverge in evaluating the position, the match is paused,
+              and the discrepancy is shown in the status panel.
+            </li>
+            <li>
+              Timers, repetition key, chain limit, and game-end conditions
+              are calculated locally at each player according to the same
+              deterministic rules.
+            </li>
+          </ul>
+
+          <h3>Pause and connection drop</h3>
+          <ul>
+            <li>Pause is shared by both players: both see the same state.</li>
+            <li>
+              If the opponent disconnects, the match is paused and a
+              reconnect window starts — 60 seconds by default.
+            </li>
+            <li>
+              To return, open the same link (the same code) again:
+              the room is the same, the opponent is the same.
+            </li>
+            <li>
+              If the opponent does not return within the reconnect window, they are awarded
+              a technical loss.
+            </li>
+            <li>
+              If returning failed, "New match" returns to playing with the bot.
+            </li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Link to regulations</span>
+            <p>
+              Details about timers, reconnect, and scoring —
+              in <a class="inline" href="rules.html#timers">section 9 of the regulations</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="mouse">
+          <h2>4. Mouse controls</h2>
+          <ul>
+            <li>Clicking your piece selects it.</li>
+            <li>Clicking a highlighted hole makes a move.</li>
+            <li>
+              In a capture chain, keep clicking highlighted holes or
+              click the piece to stop.
+            </li>
+            <li>Clicking the selected piece again deselects it.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Tip</span>
+            <p>
+              Highlighted holes show all legal moves for the selected piece.
+              If there is no highlight — the move is impossible.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="ui">
+          <h2>5. Interface and settings</h2>
+          <p>Buttons above the board and in the control panel:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Button</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Arrows</td>
+                <td>
+                  Full screen: the board, status, and move log remain.
+                  Exit — with the same button or the <kbd>Esc</kbd> key.
+                </td>
+              </tr>
+              <tr>
+                <td>Speaker</td>
+                <td>Turns sounds on and off.</td>
+              </tr>
+              <tr>
+                <td>Flag</td>
+                <td>Interface language selection.</td>
+              </tr>
+              <tr>
+                <td>Gear</td>
+                <td>
+                  Settings: match time, first move, side, piece colors, theme.
+                </td>
+              </tr>
+              <tr>
+                <td>Two people</td>
+                <td>Network play window: create a room or join.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <span class="label">Match settings</span>
+            <p>
+              Match time, first move, side, piece colors, and theme
+              are set in the gear window. Changes apply to a new match.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="pdn">
+          <h2>6. Move log and PDN</h2>
+          <p>
+            The move log shows the match history. The "Export" button below the log
+            saves the match to a <strong>PDN</strong> file — locally, without a server.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-</code></td><td>step</td></tr>
+              <tr><td><code>:</code></td><td>jump over your own piece</td></tr>
+              <tr><td><code>x</code></td><td>capture</td></tr>
+              <tr><td><code>=K</code></td><td>promotion to king</td></tr>
+            </tbody>
+          </table>
+          <p>
+            For a series of captures write all squares with colons (for example c3:e5:g5). Do not type a cross (x): the move log adds it automatically. If the series can go on, enter the next link, or press Enter in the empty field to end the turn.
+          </p>
+          <p>
+            Full move notation is described in
+            <a class="inline" href="rules.html#notation">section 10 of the regulations</a>.
+          </p>
+          <h3>Replaying games</h3>
+          <p>Five buttons sit below the log:</p>
+          <ul>
+            <li><strong>Import</strong> — load a game from a PDN file.</li>
+            <li><strong>Play</strong> — replay the game move by move.</li>
+            <li><strong>Pause</strong> — stop; then you can pick a move in the log.</li>
+            <li><strong>Continue game</strong> — play on from the position shown.</li>
+            <li><strong>Export</strong> — save the game to a PDN file.</li>
+          </ul>
+          <p>A warning appears before you import or replay while a game is unfinished. During replay the top buttons are disabled until you press Pause. Continuing (with the button or by making a move on the board) removes all later moves from the log and the previous game is not kept, so export it first if needed. In network play the log is sent to your opponent.</p>
+        </section>
+
+        <section class="card" id="keyboard">
+          <h2>7. Keyboard and screen readers</h2>
+          <p>
+            The game supports keyboard controls and screen readers.
+            The reader announces each move, hints, and the match outcome.
+          </p>
+
+          <h3>Board navigation</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>
+                  Focus on the board: the reader will read the help and the cursor hole.
+                </td>
+              </tr>
+              <tr>
+                <td><kbd>←</kbd>, <kbd>→</kbd></td>
+                <td>Movement along the row.</td>
+              </tr>
+              <tr>
+                <td><kbd>↑</kbd>, <kbd>↓</kbd></td>
+                <td>
+                  To the upper or lower left adjacent hole.
+                  With <kbd>Shift</kbd> — to the right one.
+                </td>
+              </tr>
+              <tr>
+                <td><kbd>Enter</kbd> or <kbd>Space</kbd></td>
+                <td>Select a piece, then a hole to move to.</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Cancel selection.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Match controls</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>P</kbd></td>
+                <td>Pause.</td>
+              </tr>
+              <tr>
+                <td><kbd>S</kbd></td>
+                <td>Read whose turn it is, hint, and score.</td>
+              </tr>
+              <tr>
+                <td><kbd>X</kbd></td>
+                <td>
+                  Exploration mode: the game pauses, arrows move the cursor,
+                  <kbd>Enter</kbd> reads all moves of the piece under the cursor.
+                  Pressing <kbd>X</kbd> again returns to the game.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <span class="label">About exploration mode</span>
+            <p>
+              Exploration mode is convenient for studying a position without making a move.
+              While it is enabled, the match is paused, and arrows move the cursor
+              across the board. <kbd>Enter</kbd> reads all possible moves of the piece
+              under the cursor.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="tech">
+          <h2>8. Technical requirements</h2>
+          <ul>
+            <li>
+              The game must be opened via <code>http://</code> or
+              <code>https://</code>: WebRTC does not work via <code>file://</code>.
+            </li>
+            <li>
+              Network play requires access to public signaling services
+              (Trystero uses WebRTC and public relays for introduction).
+            </li>
+            <li>
+              A strict NAT or firewall may block a direct connection.
+              In this case a network match will not start, but playing with a bot
+              always works.
+            </li>
+            <li>
+              There is no game server: all match data goes directly between
+              players' browsers.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="troubles">
+          <h2>9. If something went wrong</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>What to do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Opponent disconnected</td>
+                <td>
+                  The match is paused. Open the same link again to return.
+                  If the opponent does not return within 60 seconds — the match ends
+                  with a technical loss for the absent side.
+                </td>
+              </tr>
+              <tr>
+                <td>Invite link does not open</td>
+                <td>
+                  Check that the game is opened via <code>http://</code> or
+                  <code>https://</code>, and that the link is copied completely.
+                </td>
+              </tr>
+              <tr>
+                <td>Cannot connect over the network</td>
+                <td>
+                  The network may block WebRTC. Try another network or
+                  play with the bot.
+                </td>
+              </tr>
+              <tr>
+                <td>Move is not accepted</td>
+                <td>
+                  Check the highlighting of legal holes. If there is no highlight — the move
+                  is impossible by the rules.
+                </td>
+              </tr>
+              <tr>
+                <td>Cannot hear the reader</td>
+                <td>Check sound with the speaker button and system volume.</td>
+              </tr>
+              <tr>
+                <td>Wrong interface language</td>
+                <td>Switch the language with the flag button.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      Battle Halma Checkers — a game for two on a hexagonal board.
+      Network play goes directly between players (P2P, WebRTC), without a game server.
+    </footer>
+  </div>
+</body>
+</html>

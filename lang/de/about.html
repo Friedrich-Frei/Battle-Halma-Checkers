@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über das Spiel — Battle Halma Checkers</title>
+  <link rel="stylesheet" href="../../css/doc.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Über das Spiel</h1>
+      <p>
+        <strong>Battle Halma Checkers</strong> — ein Spiel für zwei auf einem sechseckigen Brett
+        aus 61 Feldern: Halma-Schritte und -Sprünge verbinden sich mit Dame-Schlägen.
+        Spielen Sie gegen den Bot oder im Netzwerk — direkt mit einem anderen Spieler, ohne Spielserver.
+      </p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Inhalt">
+        <h2>Inhalt</h2>
+        <ol>
+          <li><a href="#about">Was das für ein Spiel ist</a></li>
+          <li><a href="#modes">Spielmodi</a></li>
+          <li><a href="#network">Netzwerkspiel (P2P)</a></li>
+          <li><a href="#mouse">Maussteuerung</a></li>
+          <li><a href="#ui">Oberfläche und Einstellungen</a></li>
+          <li><a href="#pdn">Zugprotokoll und PDN</a></li>
+          <li><a href="#keyboard">Tastatur und Screenreader</a></li>
+          <li><a href="#tech">Technische Anforderungen</a></li>
+          <li><a href="#troubles">Wenn etwas schiefläuft</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <section class="card" id="about">
+          <h2>1. Was das für ein Spiel ist</h2>
+          <p>
+            <strong>Battle Halma Checkers</strong> — ein Brettspiel für zwei
+            auf einem sechseckigen Brett aus 61 Feldern. Darin verbinden sich zwei Mechaniken:
+            Halma-Schritte und -Sprünge sowie Dame-Schläge.
+          </p>
+          <ul>
+            <li>Jede Seite hat 18 Steine.</li>
+            <li>Ziel ist es, so viele Felder wie möglich im gegnerischen Lager zu besetzen.</li>
+            <li>Einfache Steine ziehen vorwärts und seitwärts, springen über eigene und schlagen gegnerische.</li>
+            <li>Auf der letzten Reihe des gegnerischen Lagers wird der Stein zur Dame.</li>
+            <li>Schlagen ist optional; Schlagketten — bis zu 18 Glieder.</li>
+          </ul>
+          <p>
+            Die vollständigen Regeln stehen in einem separaten Dokument:
+            <a class="inline" href="rules.html">Spielreglement</a>.
+          </p>
+        </section>
+
+        <section class="card" id="modes">
+          <h2>2. Spielmodi</h2>
+          <div class="cards">
+            <div class="item">
+              <strong>Gegen Bot</strong>
+              Partie gegen den Computer. Geeignet, um sich mit Brett,
+              Regeln und Steuerung vertraut zu machen.
+            </div>
+            <div class="item">
+              <strong>Netzwerk (P2P)</strong>
+              Partie gegen einen anderen Spieler per Link. Die Verbindung läuft direkt
+              zwischen den Spielern über WebRTC; einen Spielserver gibt es nicht.
+            </div>
+            <div class="item">
+              <strong>An einem Brett</strong>
+              Lokale Partie an einem Gerät: Spieler ziehen abwechselnd
+              auf demselben Bildschirm.
+            </div>
+          </div>
+          <p class="muted">
+            Der Modus wird vor Partiebeginn in der Oberfläche gewählt.
+          </p>
+        </section>
+
+        <section class="card" id="network">
+          <h2>3. Netzwerkspiel (P2P)</h2>
+
+          <div class="ok">
+            <span class="label">Wie das funktioniert</span>
+            <p>
+              Eine Netzwerkpartie läuft <strong>direkt zwischen zwei Spielern</strong>
+              über WebRTC. Einen Spielserver gibt es nicht — beide Clients sind gleichberechtigt.
+              Ein öffentlicher Signalisierungsdienst wird nur zum «Kennenlernen»
+              der Spieler zu Partiebeginn genutzt; die Züge selbst und der Partiestatus werden direkt übertragen.
+            </p>
+          </div>
+
+          <h3>Raum erstellen</h3>
+          <ol>
+            <li>Klicken Sie auf die Schaltfläche mit zwei Personen über dem Brett.</li>
+            <li>
+              Klicken Sie auf «Einladen» — im Fenster erscheint ein Link der Form
+              <code>…/index.html#code</code>.
+            </li>
+            <li>Kopieren Sie ihn mit «Kopieren» und senden Sie ihn an den Gegner.</li>
+            <li>Die Partie beginnt, sobald der Gegner den Link öffnet.</li>
+          </ol>
+
+          <h3>Beitreten</h3>
+          <ul>
+            <li>Öffnen Sie den erhaltenen Link, oder</li>
+            <li>
+              fügen Sie den Link (oder den Code nach <code>#</code>) in das Feld desselben Fensters
+              ein und klicken Sie auf «Beitreten».
+            </li>
+          </ul>
+
+          <h3>Rollen</h3>
+          <ul>
+            <li>
+              <strong>Gastgeber</strong> — wer das Spiel erstellt hat: auf
+              «Einladen» geklickt und den Link erhalten hat. Er wählt Seite, ersten Zug,
+              Partiedauer und Farbe seiner Steine und startet neue Partien.
+            </li>
+            <li>
+              <strong>Gast</strong> — wer über den Link beigetreten ist. Er wählt
+              nur seine Farbe unter den freien.
+            </li>
+            <li>
+              Um den ersten Zug an den Gegner abzugeben, wählt der Gastgeber eine andere Seite
+              im Bereich «Erster Zug».
+            </li>
+          </ul>
+
+          <h3>Zugprüfung</h3>
+          <ul>
+            <li>
+              Wahrheitsquelle ist der abgestimmte Partiestatus bei beiden Spielern.
+              Jeder Client speichert eine vollständige Kopie des Bretts und prüft
+              jeden Zug selbstständig nach denselben Regeln.
+            </li>
+            <li>
+              Ein illegaler Zug wird auf Empfängerseite abgelehnt: der Stein bleibt
+              stehen, in der Statusleiste erscheint eine Meldung.
+            </li>
+            <li>
+              Weichen die Seiten in der Stellungseinschätzung ab, wird die Partie pausiert
+              und die Abweichung in der Statusleiste angezeigt.
+            </li>
+            <li>
+              Timer, Wiederholungsschlüssel, Kettenlimit und Endbedingungen
+              werden bei jedem Spieler lokal nach denselben deterministischen Regeln berechnet.
+            </li>
+          </ul>
+
+          <h3>Pause und Verbindungsabbruch</h3>
+          <ul>
+            <li>Die Pause gilt für beide Spieler gemeinsam: beide sehen denselben Zustand.</li>
+            <li>
+              Wird der Gegner getrennt, wird die Partie pausiert und ein
+              Reconnect-Fenster gestartet — standardmäßig 60 Sekunden.
+            </li>
+            <li>
+              Um zurückzukehren, öffnen Sie denselben Link (denselben Code) erneut:
+              der Raum ist derselbe, der Gegner derselbe.
+            </li>
+            <li>
+              Kehrt der Gegner im Reconnect-Fenster nicht zurück, wird ihm eine
+              technische Niederlage gewertet.
+            </li>
+            <li>
+              Gelingt die Rückkehr nicht, bringt «Neue Partie» das Spiel mit dem Bot zurück.
+            </li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Verweis auf das Reglement</span>
+            <p>
+              Details zu Timern, Reconnect und Wertung stehen
+              in <a class="inline" href="rules.html#timers">Abschnitt 9 des Reglements</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="mouse">
+          <h2>4. Maussteuerung</h2>
+          <ul>
+            <li>Ein Klick auf den eigenen Stein wählt ihn aus.</li>
+            <li>Ein Klick auf ein hervorgehobenes Feld führt den Zug aus.</li>
+            <li>
+              In Schlagketten klicken Sie weiter auf hervorgehobene Felder oder
+              klicken Sie auf den Stein, um anzuhalten.
+            </li>
+            <li>Ein erneuter Klick auf den gewählten Stein hebt die Auswahl auf.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Hinweis</span>
+            <p>
+              Hervorgehobene Felder zeigen alle legalen Züge des gewählten Steins.
+              Gibt es keine Hervorhebung — ist kein Zug möglich.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="ui">
+          <h2>5. Oberfläche und Einstellungen</h2>
+          <p>Schaltflächen über dem Brett und im Bedienfeld:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Schaltfläche</th>
+                <th>Funktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pfeile</td>
+                <td>
+                  Vollbild: Brett, Status und Zugprotokoll bleiben sichtbar.
+                  Verlassen — über dieselbe Schaltfläche oder <kbd>Esc</kbd>.
+                </td>
+              </tr>
+              <tr>
+                <td>Lautsprecher</td>
+                <td>Schaltet Töne ein und aus.</td>
+              </tr>
+              <tr>
+                <td>Flagge</td>
+                <td>Auswahl der Oberflächensprache.</td>
+              </tr>
+              <tr>
+                <td>Zahnrad</td>
+                <td>
+                  Einstellungen: Partiedauer, erster Zug, Seite, Steinfarben, Design.
+                </td>
+              </tr>
+              <tr>
+                <td>Zwei Personen</td>
+                <td>Netzwerkfenster: Raum erstellen oder beitreten.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <span class="label">Partie-Einstellungen</span>
+            <p>
+              Partiedauer, erster Zug, Seite, Steinfarben und Design
+              werden im Zahnrad-Fenster festgelegt. Änderungen gelten für eine neue Partie.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="pdn">
+          <h2>6. Zugprotokoll und PDN</h2>
+          <p>
+            Das Zugprotokoll zeigt den Partieverlauf. Die Schaltfläche «Export» unter dem Protokoll
+            speichert die Partie als <strong>PDN</strong>-Datei — lokal, ohne Server.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Bedeutung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-</code></td><td>Schritt</td></tr>
+              <tr><td><code>:</code></td><td>Sprung über eigenen Stein</td></tr>
+              <tr><td><code>x</code></td><td>Schlag</td></tr>
+              <tr><td><code>=K</code></td><td>Umwandlung zur Dame</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Bei einer Schlagkette alle Felder mit Doppelpunkt schreiben (z. B. c3:e5:g5). Ein Kreuz (x) muss nicht eingegeben werden: Das Zugprotokoll setzt es automatisch. Kann die Kette fortgesetzt werden, das nächste Glied eingeben oder Enter im leeren Feld drücken, um den Zug zu beenden.
+          </p>
+          <p>
+            Die vollständige Zugnotation ist in
+            <a class="inline" href="rules.html#notation">Abschnitt 10 des Reglements</a> beschrieben.
+          </p>
+          <h3>Partien abspielen</h3>
+          <p>Unter dem Protokoll liegen fünf Schaltflächen:</p>
+          <ul>
+            <li><strong>Import</strong> — Partie aus einer PDN-Datei laden.</li>
+            <li><strong>Abspielen</strong> — Partie Zug für Zug abspielen.</li>
+            <li><strong>Pause</strong> — anhalten; danach kann ein Zug im Protokoll gewählt werden.</li>
+            <li><strong>Spiel fortsetzen</strong> — ab der gezeigten Stellung weiterspielen.</li>
+            <li><strong>Export</strong> — Partie als PDN-Datei speichern.</li>
+          </ul>
+          <p>Vor Import oder Abspielen erscheint bei einer laufenden Partie eine Warnung. Während der Wiedergabe sind die oberen Schaltflächen gesperrt, bis «Pause» gedrückt wird. Fortsetzen (per Schaltfläche oder durch einen Zug auf dem Brett) löscht alle späteren Züge aus dem Protokoll; die alte Partie bleibt nicht erhalten, also vorher exportieren. Im Netzwerkspiel wird das Protokoll an den Gegner gesendet.</p>
+        </section>
+
+        <section class="card" id="keyboard">
+          <h2>7. Tastatur und Screenreader</h2>
+          <p>
+            Das Spiel unterstützt Tastaturbedienung und Screenreader.
+            Der Screenreader liest jeden Zug, Hinweise und das Partieergebnis vor.
+          </p>
+
+          <h3>Navigation auf dem Brett</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Taste</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>
+                  Fokus auf das Brett: der Screenreader liest Hilfe und Cursorfeld vor.
+                </td>
+              </tr>
+              <tr>
+                <td><kbd>←</kbd>, <kbd>→</kbd></td>
+                <td>Bewegung entlang der Reihe.</td>
+              </tr>
+              <tr>
+                <td><kbd>↑</kbd>, <kbd>↓</kbd></td>
+                <td>
+                  Zum oberen oder unteren linken Nachbarfeld.
+                  Mit <kbd>Shift</kbd> — zum rechten.
+                </td>
+              </tr>
+              <tr>
+                <td><kbd>Enter</kbd> oder <kbd>Leertaste</kbd></td>
+                <td>Stein wählen, dann Zielfeld für den Zug.</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Auswahl abbrechen.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Partiesteuerung</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Taste</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>P</kbd></td>
+                <td>Pause.</td>
+              </tr>
+              <tr>
+                <td><kbd>S</kbd></td>
+                <td>Vorlesen, wer am Zug ist, Hinweis und Punktestand.</td>
+              </tr>
+              <tr>
+                <td><kbd>X</kbd></td>
+                <td>
+                  Erkundungsmodus: Spiel pausiert, Pfeile bewegen den Cursor,
+                  <kbd>Enter</kbd> liest alle Züge des Steins unter dem Cursor vor.
+                  Erneutes <kbd>X</kbd> kehrt ins Spiel zurück.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <span class="label">Über den Erkundungsmodus</span>
+            <p>
+              Der Erkundungsmodus eignet sich, um die Stellung ohne Zug zu untersuchen.
+              Solange er aktiv ist, pausiert die Partie und Pfeile bewegen den Cursor
+              über das Brett. <kbd>Enter</kbd> liest alle möglichen Züge des Steins
+              unter dem Cursor vor.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="tech">
+          <h2>8. Technische Anforderungen</h2>
+          <ul>
+            <li>
+              Das Spiel muss über <code>http://</code> oder
+              <code>https://</code> geöffnet werden: WebRTC funktioniert nicht über <code>file://</code>.
+            </li>
+            <li>
+              Für das Netzwerkspiel ist Zugriff auf öffentliche Signalisierungsdienste nötig
+              (Trystero nutzt WebRTC und öffentliche Relays zum Kennenlernen).
+            </li>
+            <li>
+              Striktes NAT oder eine Firewall kann die Direktverbindung blockieren.
+              In diesem Fall startet keine Netzwerkpartie, das Spiel mit dem Bot
+              funktioniert aber immer.
+            </li>
+            <li>
+              Einen Spielserver gibt es nicht: alle Partiedaten laufen direkt zwischen
+              den Browsern der Spieler.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="troubles">
+          <h2>9. Wenn etwas schiefläuft</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>Was zu tun ist</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gegner getrennt</td>
+                <td>
+                  Partie pausiert. Öffnen Sie denselben Link erneut, um zurückzukehren.
+                  Kehrt der Gegner in 60 Sekunden nicht zurück — endet die Partie
+                  mit technischer Niederlage der fehlenden Seite.
+                </td>
+              </tr>
+              <tr>
+                <td>Einladungslink öffnet sich nicht</td>
+                <td>
+                  Prüfen Sie, ob das Spiel über <code>http://</code> oder
+                  <code>https://</code> geöffnet ist und der Link vollständig kopiert wurde.
+                </td>
+              </tr>
+              <tr>
+                <td>Netzwerkverbindung schlägt fehl</td>
+                <td>
+                  Das Netzwerk blockiert möglicherweise WebRTC. Testen Sie ein anderes Netzwerk oder
+                  spielen Sie gegen den Bot.
+                </td>
+              </tr>
+              <tr>
+                <td>Zug wird nicht angenommen</td>
+                <td>
+                  Prüfen Sie die Hervorhebung legaler Felder. Ohne Hervorhebung ist der Zug
+                  nach den Regeln nicht möglich.
+                </td>
+              </tr>
+              <tr>
+                <td>Screenreader nicht hörbar</td>
+                <td>Prüfen Sie den Ton über die Lautsprecher-Schaltfläche und die Systemlautstärke.</td>
+              </tr>
+              <tr>
+                <td>Falsche Oberflächensprache</td>
+                <td>Wechseln Sie die Sprache über die Flaggen-Schaltfläche.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      Battle Halma Checkers — ein Spiel für zwei auf einem sechseckigen Brett.
+      Die Netzwerkpartie läuft direkt zwischen den Spielern (P2P, WebRTC), ohne Spielserver.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <defs>
+    <radialGradient id="sand-gradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7E8CE" />
+      <stop offset="55%" stop-color="#E2C38E" />
+      <stop offset="100%" stop-color="#C49D61" />
+    </radialGradient>
+  </defs>
+  <path d="M15,2 L19,10 L15,18 L5,18 L1,10 L5,2 L15,2 Z " fill="url(#sand-gradient)"/>
+</svg>

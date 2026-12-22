@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Rules — Battle Halma Checkers</title>
+  <link rel="stylesheet" href="../../css/doc.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Game Rules</h1>
+      <p>
+        Checkers on a hexagonal board of 61 holes. Below is a full cheat sheet for players:
+        how pieces move, how a capture chain works, when a piece becomes a king,
+        how points are counted, and when a match ends.
+      </p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#board">Board and notation</a></li>
+          <li><a href="#sides">Sides and start</a></li>
+          <li><a href="#moves">Moves of a regular piece</a></li>
+          <li><a href="#captures">Capture chain</a></li>
+          <li><a href="#promotion">Promotion to king</a></li>
+          <li><a href="#king">King</a></li>
+          <li><a href="#goal">Goal and scoring</a></li>
+          <li><a href="#end">End of match</a></li>
+          <li><a href="#timers">Timers and modes</a></li>
+          <li><a href="#notation">Move notation</a></li>
+          <li><a href="#forbidden">What is forbidden</a></li>
+          <li><a href="#cheatsheet">Short cheat sheet</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <section class="card" id="board">
+          <h2>1. Board and notation</h2>
+          <p>
+            The game takes place on a hexagonal board of <strong>61 holes</strong>.
+            Rows are labeled from bottom to top with letters from <code>a</code> to <code>i</code>.
+            Row lengths:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Length</th>
+                <th>Holes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>a</code></td><td>5</td><td><code>a1</code>–<code>a5</code></td></tr>
+              <tr><td><code>b</code></td><td>6</td><td><code>b1</code>–<code>b6</code></td></tr>
+              <tr><td><code>c</code></td><td>7</td><td><code>c1</code>–<code>c7</code></td></tr>
+              <tr><td><code>d</code></td><td>8</td><td><code>d1</code>–<code>d8</code></td></tr>
+              <tr><td><code>e</code></td><td>9</td><td><code>e1</code>–<code>e9</code></td></tr>
+              <tr><td><code>f</code></td><td>8</td><td><code>f1</code>–<code>f8</code></td></tr>
+              <tr><td><code>g</code></td><td>7</td><td><code>g1</code>–<code>g7</code></td></tr>
+              <tr><td><code>h</code></td><td>6</td><td><code>h1</code>–<code>h6</code></td></tr>
+              <tr><td><code>i</code></td><td>5</td><td><code>i1</code>–<code>i5</code></td></tr>
+            </tbody>
+          </table>
+          <p>
+            Within a row, holes are numbered from left to right. The exact coordinate of a hole
+            is shown in the status panel on hover.
+          </p>
+          <div class="note">
+            <span class="label">Directions</span>
+            <p>
+              There are 6 directions on the board: left, right, forward-left,
+              forward-right, backward-left, backward-right.
+              For <strong>Bottom</strong>, "forward" is toward row <code>i</code>.
+              For <strong>Top</strong>, "forward" is toward row <code>a</code>.
+              At the edges of the board, some directions may be absent.
+            </p>
+          </div>
+          <p>
+            A <strong>ray</strong> is a sequence of holes in one direction
+            up to the edge of the board or an occupied hole. Rays matter for a king.
+          </p>
+        </section>
+
+        <section class="card" id="sides">
+          <h2>2. Sides and start</h2>
+          <p>
+            There are two sides in the game: <strong>Bottom</strong> and <strong>Top</strong>.
+            Each side has <strong>18 pieces</strong>.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Side</th>
+                <th>Starting rows</th>
+                <th>Opponent's camp</th>
+                <th>Back row for king</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bottom</strong></td>
+                <td><code>a</code>, <code>b</code>, <code>c</code></td>
+                <td><code>g</code>, <code>h</code>, <code>i</code></td>
+                <td><code>i</code></td>
+              </tr>
+              <tr>
+                <td><strong>Top</strong></td>
+                <td><code>g</code>, <code>h</code>, <code>i</code></td>
+                <td><code>a</code>, <code>b</code>, <code>c</code></td>
+                <td><code>a</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The first move by default is made by Bottom. The order of the first move can
+            be set in settings.
+          </p>
+          <p>
+            Game modes: against a bot, over the network, or on one board.
+          </p>
+        </section>
+
+        <section class="card" id="moves">
+          <h2>3. Moves of a regular piece</h2>
+          <p>
+            A regular piece makes exactly one of three actions per move:
+            a step, a jump over its own piece, or a capture.
+          </p>
+
+          <h3>Step without jump</h3>
+          <ul>
+            <li>Move to an adjacent empty hole.</li>
+            <li>4 directions are allowed: left, right, forward-left, forward-right.</li>
+            <li>Moving backward is not allowed.</li>
+          </ul>
+
+          <h3>Jump over your own piece</h3>
+          <ul>
+            <li>
+              Jump over an adjacent <strong>own</strong> piece in one of the same
+              4 directions.
+            </li>
+            <li>
+              The piece lands on the <strong>next hole immediately behind the jumped piece</strong>.
+              That hole must be empty.
+            </li>
+            <li>A chain of jumps over your own pieces is forbidden.</li>
+            <li>After such a jump, the turn immediately passes to the opponent.</li>
+          </ul>
+
+          <div class="warn">
+            <span class="label">Only for a regular piece</span>
+            <p>
+              Jumping over your own piece is available <strong>only to a regular piece</strong>.
+              A king does not have this move: it either moves along a ray onto empty
+              holes, or captures over the first enemy piece on a ray. More details —
+              in <a href="#king">section 6</a>.
+            </p>
+          </div>
+
+          <h3>Capture</h3>
+          <ul>
+            <li>
+              Jump over an adjacent <strong>enemy</strong> piece in any of the 6 directions,
+              including backward.
+            </li>
+            <li>
+              The piece lands on the <strong>next hole immediately behind the captured piece</strong>.
+              That hole must be empty.
+            </li>
+            <li>The captured piece is removed from the board immediately.</li>
+            <li>A capture can be continued as a chain.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Important</span>
+            <p>
+              Capture is <strong>optional</strong>. If you have a capture, you can still
+              make a step or a jump over your own piece, if they are legal.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="captures">
+          <h2>4. Capture chain</h2>
+          <p>
+            A chain is several captures with the same piece in a row.
+            One jump over an enemy piece is called a <strong>link</strong> of the chain.
+          </p>
+          <ul>
+            <li>After each link, the captured piece is removed immediately.</li>
+            <li>In a chain, you can change direction on each link.</li>
+            <li>The same enemy piece cannot be removed twice in one move.</li>
+            <li>
+              After the first capture, you can stop voluntarily, even if
+              a continuation exists. Stopping ends the turn.
+            </li>
+            <li>If there is no continuation, the chain ends automatically.</li>
+            <li>
+              Before the first capture, declining a capture does not count as a move: piece selection
+              is canceled, the turn does not change.
+            </li>
+            <li>
+              After starting a chain, you cannot make a step or a jump over your own piece:
+              the chain either continues with a capture or ends.
+            </li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Who this applies to</span>
+            <p>
+              The rules of this section apply to both regular pieces and kings.
+              Features of a king's capture chain are described in
+              <a href="#king-chains">section 6.1</a>.
+            </p>
+          </div>
+
+          <div class="warn">
+            <span class="label">Chain limit</span>
+            <p>
+              The maximum chain length is <strong>18 links</strong>.
+              After the 18th link, the chain ends automatically, and the turn passes
+              to the opponent. An attempt to make a 19th link is rejected.
+              The limit applies to both regular pieces and kings.
+            </p>
+          </div>
+
+          <div class="example">
+            <span class="label">Example</span>
+            <p>
+              You jumped over an enemy piece. An opportunity appeared to jump over another one.
+              You can continue the chain or end the turn. If you end the turn,
+              the turn passes to the opponent, even if another capture was possible.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="promotion">
+          <h2>5. Promotion to king</h2>
+          <p>
+            A regular piece becomes a king if the last hole of its move
+            is on the back row of the opponent's camp:
+          </p>
+          <ul>
+            <li>for Bottom — row <code>i</code>;</li>
+            <li>for Top — row <code>a</code>.</li>
+          </ul>
+          <p>
+            This rule works for a step, a jump over your own piece, and completing
+            a capture chain.
+          </p>
+
+          <div class="warn">
+            <span class="label">Pay attention</span>
+            <p>
+              If a piece reached the back row <strong>in the middle of a chain</strong>,
+              but then left it, it <strong>does not become a king</strong>.
+              If it finishes the chain on the back row — it becomes a king
+              after the turn ends. Until the end of the current chain, such a piece acts
+              as a regular one.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="king">
+          <h2>6. King</h2>
+          <p>
+            A king keeps its status until the end of the match. If it leaves the back
+            row, the status is not removed.
+          </p>
+          <ul>
+            <li>
+              A king moves in any of the 6 directions to any number of empty holes
+              along a ray.
+            </li>
+            <li>A king does not pass through pieces.</li>
+            <li>
+              Jumping over your own piece is unavailable to a king.
+              The "jump over your own" move from <a href="#moves">section 3</a> applies
+              only to regular pieces. A king has only two types of actions:
+              moving along a ray onto empty holes and capturing over the first enemy
+              piece on a ray.
+            </li>
+            <li>
+              A king captures only over the first enemy piece encountered on a ray.
+            </li>
+            <li>
+              After jumping over an enemy piece, a king can land on any empty
+              hole behind it — up to the next occupied hole or the edge of the board.
+            </li>
+            <li>
+              If the first piece on a ray is your own, capturing along this ray is impossible.
+            </li>
+            <li>Capture for a king is optional.</li>
+            <li>
+              In a capture chain, a king can change rays between links, but cannot
+              remove the same piece twice per move.
+            </li>
+            <li>A captured piece is removed immediately.</li>
+          </ul>
+
+          <div class="note">
+            <span class="label">Simply put</span>
+            <p>
+              A king is a "long-range" piece: it sees the first enemy piece on a ray,
+              jumps over it, and chooses an empty hole behind it. Own pieces and
+              enemy pieces on a ray block movement. Jumping over your own pieces,
+              like a regular piece, a king cannot do.
+            </p>
+          </div>
+
+          <h3 id="king-chains">6.1. King capture chain</h3>
+          <p>
+            A king capture chain follows the general chain rules from
+            <a href="#captures">section 4</a>, but each link is executed
+            by the single-capture rule of a king.
+          </p>
+          <ul>
+            <li>
+              <strong>Each link</strong> of a king's chain is executed by the rule
+              of a single king capture: the king jumps over the first enemy piece
+              encountered on the chosen ray and lands on any empty hole behind it.
+            </li>
+            <li>
+              After each link, the king stays on the chosen hole, and
+              <strong>the next ray is counted from it</strong>.
+            </li>
+            <li>
+              <strong>Own pieces block a ray for capturing as well</strong>: if the first
+              piece on a ray is your own, capturing along this ray is impossible.
+            </li>
+            <li>
+              A captured piece is removed immediately, so its hole in the same
+              chain is considered empty.
+            </li>
+            <li>
+              A king can change rays between links and cannot remove the same
+              piece twice per move.
+            </li>
+            <li>
+              After the first capture, a king can voluntarily stop the chain,
+              even if a continuation exists.
+            </li>
+            <li>
+              Maximum chain length — <strong>18 links</strong>; after the 18th link
+              the chain ends automatically.
+            </li>
+            <li>
+              A king's status does not change in a chain: it neither promotes nor loses status.
+            </li>
+          </ul>
+
+          <div class="example">
+            <span class="label">Example</span>
+            <p>
+              A king stands on a ray, the first enemy piece is three holes away.
+              The king jumps over it and lands on any empty hole behind it.
+              From the new hole, it chooses a new ray: if the first piece on it is
+              an enemy piece and there is an empty hole behind it, the chain can be continued.
+              If the first piece is your own — this ray is unavailable for capture.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="goal">
+          <h2>7. Goal and scoring</h2>
+          <p>
+            The goal is to place as many of your own pieces as possible in the opponent's camp.
+          </p>
+          <ul>
+            <li>
+              Scoring includes all of your own pieces located in the opponent's camp:
+              regular pieces and kings.
+            </li>
+            <li>Each piece gives <strong>1 unit</strong>. A king gives no bonus points.</li>
+            <li>
+              There is no instant win when filling all 18 holes of the opponent's camp:
+              the match continues until end conditions.
+            </li>
+            <li>
+              Pieces can be moved out of the opponent's camp, but then they stop
+              being counted in the score.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="end">
+          <h2>8. End of match</h2>
+          <p>
+            A match ends under one of the rules below. If several conditions
+            coincide, priority is used: individual timer → no
+            pieces or moves → 40-half-move rule → threefold repetition →
+            overall match timer.
+          </p>
+
+          <h3>Individual timer</h3>
+          <p>
+            If a side's individual timer reaches zero, it loses
+            immediately, regardless of the number of pieces in the opponent's camp.
+            If both individual timers reach zero simultaneously — draw.
+          </p>
+
+          <h3>Elimination or blockade</h3>
+          <p>
+            A side loses if it has no pieces left or at the start of its turn
+            has no legal move: step, jump over own, capture, or king move.
+          </p>
+
+          <h3>40-half-move rule</h3>
+          <p>
+            A <strong>half-move</strong> is one completed move by one side.
+            The counter increases after each completed move.
+          </p>
+          <p>The counter resets only on:</p>
+          <ul>
+            <li>any capture, including a king capture;</li>
+            <li>
+              a non-capturing step of a regular piece to an adjacent hole <strong>forward</strong>.
+            </li>
+          </ul>
+          <p>Do not reset the counter:</p>
+          <ul>
+            <li>sideways and backward steps of a regular piece;</li>
+            <li>jumps over your own piece;</li>
+            <li>any king moves without capture;</li>
+            <li>forward king steps without capture.</li>
+          </ul>
+          <p>
+            If after a completed move the counter reached 40 and the move did not reset it,
+            the match ends immediately under the 40-half-move rule.
+          </p>
+
+          <h3>Threefold repetition</h3>
+          <p>
+            The position is recorded at the turn boundary, after the chain ends.
+            The position key includes only:
+          </p>
+          <ul>
+            <li>coordinates of all pieces;</li>
+            <li>ownership of pieces;</li>
+            <li>piece type: regular or king;</li>
+            <li>turn order.</li>
+          </ul>
+          <p>
+            Timers, the 40-half-move counter, and history are not in the key.
+            On the third appearance of the same key, the match immediately
+            ends by repetition.
+          </p>
+
+          <h3>Overall match timer</h3>
+          <p>
+            If the overall match timer reaches zero, the number of pieces in the opponent's
+            camp is compared. On a tie — draw, unless a tie-breaker is set in the lobby.
+          </p>
+
+          <h3>Tie-breaker</h3>
+          <p>If tie-breaker is enabled, compared are:</p>
+          <ol>
+            <li>more kings on the board for a side;</li>
+            <li>then greater total "depth" of pieces in the opponent's camp.</li>
+          </ol>
+          <p>
+            Depth is how many rows a piece has advanced into the opponent's camp
+            from its near edge:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Side</th>
+                <th>Depth 1</th>
+                <th>Depth 2</th>
+                <th>Depth 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bottom in camp <code>g</code>–<code>i</code></td>
+                <td><code>g</code></td>
+                <td><code>h</code></td>
+                <td><code>i</code></td>
+              </tr>
+              <tr>
+                <td>Top in camp <code>a</code>–<code>c</code></td>
+                <td><code>c</code></td>
+                <td><code>b</code></td>
+                <td><code>a</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Only your own pieces located in the opponent's camp are summed.
+            If the tie remains — draw.
+          </p>
+        </section>
+
+        <section class="card" id="timers">
+          <h2>9. Timers and modes</h2>
+          <p>
+            A new match waits for the first confirmed move. The timer starts
+            <strong>after confirmation of the first move</strong>, not at the moment of selecting a piece.
+            If the first move is a capture chain, the timer starts after confirmation
+            of the chain's completion.
+          </p>
+          <p>
+            "New game" returns the board, counters, and timer to the start without changing
+            settings.
+          </p>
+
+          <h3>Local board</h3>
+          <p>During a capture chain, the turn ends explicitly:</p>
+          <ul>
+            <li>by clicking the active piece again after at least one capture;</li>
+            <li>or by the "End turn" button.</li>
+          </ul>
+          <p>
+            Before the first capture, clicking the active piece again cancels selection,
+            rather than ending the turn. The timer switches at the moment of move confirmation.
+          </p>
+
+        <h3>Network</h3>
+        <p>
+          The source of truth is the agreed match state at both players.
+          Each client stores a full copy of the board and independently checks
+          every move according to the same rules. An illegal move is rejected
+          by the receiver: the piece stays in place, a message appears in the status panel.
+          On a position discrepancy, the match is paused, and the discrepancy
+          is shown in the status panel.
+        </p>
+        <p>
+          Timers, repetition key, chain limit, and game-end conditions
+          are calculated locally at each player according to the same deterministic rules.
+        </p>
+        <ul>
+          <li>On connection drop, pause is recorded, clocks on pause stop.</li>
+          <li>
+            The reconnect window by default is <strong>60 seconds</strong>,
+            unless otherwise set in the lobby.
+          </li>
+          <li>
+            If a side does not return within the reconnect window, it is awarded
+            a technical loss.
+          </li>
+          <li>If both sides do not return simultaneously — draw.</li>
+        </ul>
+        <p>On reconnect:</p>
+        <ul>
+          <li>the chain state is preserved after the last confirmed link;</li>
+          <li>if there was at least one capture, the player can continue or end the chain;</li>
+          <li>if there was no capture yet, piece selection is canceled;</li>
+          <li>an attempt at the 19th link is rejected.</li>
+        </ul>
+        </section>
+
+        <section class="card" id="notation">
+          <h2>10. Move notation</h2>
+          <p>
+            Moves in the match log are recorded in short notation.
+            It is needed for move history, match analysis, and replays.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Notation</th>
+                <th>Sign</th>
+                <th>What it means</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Step</td>
+                <td><code>d4−d5</code></td>
+                <td>minus</td>
+                <td>simple move to an adjacent hole</td>
+              </tr>
+              <tr>
+                <td>Jump over own</td>
+                <td><code>d4:d5</code></td>
+                <td>colon</td>
+                <td>jump over your own piece, without removal</td>
+              </tr>
+              <tr>
+                <td>Capture</td>
+                <td><code>d4×d5</code></td>
+                <td>cross</td>
+                <td>jump over an enemy piece, with removal</td>
+              </tr>
+              <tr>
+                <td>Capture chain</td>
+                <td><code>e5×g7×i5</code></td>
+                <td>cross between links</td>
+                <td>several captures in a row with one piece</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li>A move is recorded from the hole where the piece stood to the hole where it ended up.</li>
+            <li>A capture chain is recorded as one chain: <code>e5×g7×i5</code>.</li>
+            <li>The same notation is used for a king.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="forbidden">
+          <h2>11. What is forbidden</h2>
+          <p>
+            The following actions are rejected without changing the board state:
+          </p>
+          <ul>
+            <li>moving with not your own side;</li>
+            <li>moving after the match ends;</li>
+            <li>stepping onto an occupied hole;</li>
+            <li>stepping backward with a regular piece;</li>
+            <li>a chain of jumps over your own pieces;</li>
+            <li>a king jumping over your own piece;</li>
+            <li>capturing over your own piece;</li>
+            <li>capturing without an empty hole immediately behind the jumped piece;</li>
+            <li>a king moving through a piece;</li>
+            <li>removing the same piece again in a chain;</li>
+            <li>the 19th link of a chain;</li>
+            <li>any move not covered by the rules described above.</li>
+          </ul>
+
+          <div class="danger">
+            <span class="label">Technical codes</span>
+            <p>
+              Error codes may appear in the interface:
+              <code>ILLEGAL_MOVE</code>, <code>NOT_YOUR_TURN</code>,
+              <code>GAME_OVER</code>, <code>CAPTURE_CHAIN_LIMIT_REACHED</code>,
+              <code>RECONNECT_TIMEOUT</code>.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" id="cheatsheet">
+          <h2>12. Short cheat sheet</h2>
+          <div class="checklist">
+            <div class="item">
+              <strong>Regular piece</strong>
+              Step forward or sideways, jump over own, capture over enemy. Backward — only by capture.
+            </div>
+            <div class="item">
+              <strong>Capture</strong>
+              Optional. Can continue as a chain, change direction, but do not remove one piece twice.
+            </div>
+            <div class="item">
+              <strong>Chain</strong>
+              After the first capture, you can stop. Maximum 18 links, after the 18th the turn ends automatically.
+            </div>
+            <div class="item">
+              <strong>King</strong>
+              Moves any distance in 6 directions. Captures the first enemy piece on a ray and lands on any empty hole behind it.
+            </div>
+            <div class="item">
+              <strong>King and own piece</strong>
+              A king <strong>does not jump over its own pieces</strong> either when moving or when capturing. Jump over own — only for a regular piece.
+            </div>
+            <div class="item">
+              <strong>King chain</strong>
+              Each link — by the single-capture rule of a king. New ray — from the new position. Own pieces block a ray. Limit 18 links.
+            </div>
+            <div class="item">
+              <strong>Promotion</strong>
+              Only if the last hole of the move is the back row of the opponent's camp: <code>i</code> for Bottom, <code>a</code> for Top.
+            </div>
+            <div class="item">
+              <strong>Goal</strong>
+              More of your own pieces in the opponent's camp. Each piece — 1 point, king without bonus.
+            </div>
+            <div class="item">
+              <strong>40 half-moves</strong>
+              Reset only by a capture or a forward step of a regular piece. King moves without capture do not reset.
+            </div>
+            <div class="item">
+              <strong>Repetition</strong>
+              Three times the same key: pieces, ownership, type, turn order.
+            </div>
+            <div class="item">
+              <strong>Timer</strong>
+              Individual timer has priority. Overall timer — comparison of pieces in camp.
+            </div>
+            <div class="item">
+              <strong>Network</strong>
+              Server is the source of truth. On drop — pause and reconnect window 60 seconds by default.
+            </div>
+            <div class="item">
+              <strong>Move notation</strong>
+              <code>d4−d5</code> — step, <code>d4:d5</code> — jump over own, <code>d4×d5</code> — capture, <code>e5×g7×i5</code> — capture chain.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      Game rules on a hexagonal board. If something in the interface diverges from this page —
+      rely on server move verification and the message in the status panel.
+    </footer>
+  </div>
+</body>
+</html>
