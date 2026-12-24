@@ -1,7 +1,7 @@
 'use strict';
 
 window.GameAnalytics = (() => {
-  const endpoint = 'PASTE_APPS_SCRIPT_WEB_APP_URL';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzdzwn1vFjzuPWza-gw_um9IFG93s4qYRGs4ffvmTToS8D1izWAK4llS_3vdeWHTWzJlw/exec';
   let current = null;
   let lastSettings = '';
 
