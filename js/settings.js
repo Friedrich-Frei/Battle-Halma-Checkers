@@ -56,4 +56,5 @@ document.getElementById('set-apply').addEventListener('click', () => {
   if (!guest) { minutes = mins; perSideMin = per; first = d.first; human = d.side; tieBreak = d.tie === 'on'; mode = d.mode; }
   closeDlg('dlg-set');
   if (restart) newGame(); else { markActive(); render(); }
+  if (typeof GameAnalytics !== 'undefined') GameAnalytics.settingsApplied();
 });
