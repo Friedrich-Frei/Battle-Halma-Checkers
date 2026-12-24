@@ -316,7 +316,9 @@ function positionKey() {
 
 function endTurn() {
   const mover = turn;
+  const firstMove = !started;
   started = true;
+  if (firstMove && typeof GameAnalytics !== 'undefined') GameAnalytics.firstMove();
   if (selected && board.get(selected) === turn && !kings.has(selected) && L.cells.get(selected).y === farY(turn)) {
     kings.add(selected);
     if (moves.length) moves[moves.length - 1].promo = true;
@@ -343,7 +345,7 @@ function endTurn() {
   if (reason) {
     gameOver = true;
     winner = win;
-    logEnd(reason);
+    logEnd(reason, true);
   }
   render();
   trailOff();
@@ -356,10 +358,14 @@ function campWinner() {
   return b > r ? 'blue' : r > b ? 'red' : 'draw';
 }
 
-function logEnd(reason) {
+function logEnd(reason, track = false) {
   trailOff();
   endReason = reason;
   addLog(t('gameOver', { reason, bn: COLOR_NAME.blue, rn: COLOR_NAME.red, b: countInTarget('blue'), r: countInTarget('red'), w: winner === 'draw' ? t('w.draw') : COLOR_NAME[winner] }), null);
+  if (track && typeof GameAnalytics !== 'undefined') {
+    const result = winner === 'draw' ? 'draw' : winner === human ? 'win' : 'loss';
+    GameAnalytics.gameEnd(result);
+  }
 }
 
 // [ФИКС 3.3] Индивидуальный таймер: сторона, у которой обнулился счётчик,
@@ -372,7 +378,7 @@ function timeOutSide(side) {
   clearSelection(); inChain = false; chainPath = [];
   winner = side === 'draw' ? 'draw' : other(side);
   const reason = side === 'draw' ? t('r.timeBoth') : t('r.timeOne', { who: COLOR_NAME[side] });
-  logEnd(reason);
+  logEnd(reason, true);
   if (net.on && net.host) Net.send({ k: 'timeout', side });
   render();
 }
@@ -413,7 +419,7 @@ function timeUp() {
   clearSelection(); inChain = false; chainPath = [];
   winner = campWinner();
   if (winner === 'draw' && tieBreak) winner = tieWinner();
-  logEnd(t('r.time'));
+  logEnd(t('r.time'), true);
   if (net.on && net.host) Net.send({ k: 'timeup' });
   render();
 }
@@ -508,6 +514,7 @@ function onNetJoin() {
 
 function onNetLeave() {
   if (!net.on) return;
+  if (typeof GameAnalytics !== 'undefined') GameAnalytics.networkEvent('disconnect');
   net.lost = true; net.left = RECONNECT_SEC;
   clearInterval(net.timer);
   addLog(t('net.reconnect', { n: net.left }), null);
@@ -527,7 +534,7 @@ function techWin() {
   winner = human;
   net.on = net.lost = false;
   Net.close();
-  logEnd(t('r.tech') + ' (RECONNECT_TIMEOUT)');
+  logEnd(t('r.tech') + ' (RECONNECT_TIMEOUT)', true);
   markActive(); render();
 }
 
@@ -536,6 +543,7 @@ function netError(code, tell) {
   gameToken++;
   inbox = []; replaying = false;
   net.error = t('net.desync') + ' (' + code + ')';
+  if (typeof GameAnalytics !== 'undefined') GameAnalytics.networkEvent('error');
   if (tell) Net.send({ k: 'error', code });
   addLog(net.error, null);
   markActive(); render();
@@ -555,7 +563,7 @@ function adopt(s) {
   net.on = true; net.lost = false; net.error = ''; net.host = !!s.host;
   human = s.side; myColor = s.gc; foeColor = s.hc; first = s.first;
   minutes = s.min; perSideMin = s.per; tieBreak = !!s.tie;
-  startGame();
+  startGame(false);
   board = new Map(s.board); kings = new Set(s.kings); turn = s.turn;
   timeLeft = s.timeLeft; elapsed = s.elapsed; idleMoves = s.idle; positions = new Map(s.pos);
   moveNo = s.moveNo; moves = s.moves; started = s.started; paused = s.paused;
@@ -635,7 +643,7 @@ function pump() {
 }
 
 // ---- Новая партия ----
-function startGame() {
+function startGame(track = true) {
   gameToken++;
   L = prepareBoard();
   board = new Map();
@@ -668,6 +676,7 @@ function startGame() {
   addLog(t('started', { first: COLOR_NAME[first], side: COLOR_NAME[human] }), null);
   markActive();
   render();
+  if (typeof GameAnalytics !== 'undefined') GameAnalytics.gameStart(track);
   if (!myTurn() && !net.on) scheduleBot();
 }
 
